@@ -1,5 +1,10 @@
 # You-Tech Africa 🌍 — Official Website
 
+[![Live site](https://img.shields.io/badge/live-youtechafrica.com-0A7B5B?style=flat-square&logo=googlechrome&logoColor=white)](https://youtechafrica.com)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
+[![Made with HTML, CSS and JS](https://img.shields.io/badge/made%20with-HTML%20%7C%20CSS%20%7C%20JS-orange?style=flat-square)](#how-the-site-is-built)
+
 > **The official website of You-Tech Africa** — a tech-driven capacity-building
 > organisation for young Africans aged 16–25.
 
@@ -81,6 +86,39 @@ Every page loads `css/base.css` and `js/main.js` first. Those files hold:
 - The FAQ accordion, scroll reveal, number counters and the ripple effect.
 - One Formspree form helper for all forms.
 
+## 📁 Project structure
+
+```text
+.
+├── index.html          Home page
+├── about-us.html       About us page
+├── service.html        Services page
+├── projects.html       Projects page
+├── contact.html        Contact page
+├── css/
+│   ├── base.css        Shared design tokens, logo, toast, dialog, FAQ
+│   ├── home.css        Home page styles
+│   ├── about.css       About page styles
+│   ├── services.css    Services page styles
+│   ├── projects.css    Projects page styles
+│   └── contact.css     Contact page styles
+├── js/
+│   ├── main.js         Shared helpers and FORM_ENDPOINT
+│   ├── index.js        Home page logic
+│   ├── about.js        About page logic
+│   ├── services.js     Services page logic
+│   ├── projects.js     Projects page logic
+│   └── contact.js      Contact page logic
+├── images/             Real site photos, logos and learner photos
+├── robots.txt          Crawler rules and sitemap link
+├── sitemap.xml         List of all pages for search engines
+├── CHANGELOG.md        List of changes
+├── CONTRIBUTING.md     How to help with the project
+├── CODE_OF_CONDUCT.md  Rules for our community
+├── SECURITY.md         How to report a security problem
+└── LICENSE             MIT license
+```
+
 ## 🚀 Run locally
 
 ```bash
@@ -115,4 +153,25 @@ edit that constant.
 - **Instagram:** [@youtech_africa](https://www.instagram.com/youtech_africa)
 - **YouTube:** [@youtechafrica](https://www.youtube.com/@youtechafrica)
 - **WhatsApp:** community group linked in the footer.
+
+## 🤝 Contributing
+
+We welcome fixes, ideas and content updates. Read [CONTRIBUTING.md](CONTRIBUTING.md)
+first. It tells you how to open an issue, send a pull request and follow the
+project rules. All contributors must follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+
+See [CHANGELOG.md](CHANGELOG.md) for the list of changes.
+
+## ♿ Accessibility notes
+
+- `alt` text is set on every image. Decorative images use `alt=""`.
+- FAQ triggers expose `aria-expanded`; dialogs set `role="dialog"` and close on
+  Escape.
+- `:focus-visible` outlines are defined in `css/base.css`.
+
+## 📜 License
+
+This project is free to use under the [MIT License](LICENSE).
+
+© 2026 You-Tech Africa
 
