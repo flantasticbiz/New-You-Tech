@@ -144,6 +144,7 @@ edit that constant.
 - Each page has a title, description, Open Graph and Twitter tags, and a
   canonical URL.
 
+## 🌐 Contact and social links
 
 - **Email:** [youtechafricacontact@gmail.com](mailto:youtechafricacontact@gmail.com)
 - **Phone:** +234 8035 174 814
