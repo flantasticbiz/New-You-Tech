@@ -156,7 +156,7 @@ ul { list-style: none; }
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--color-accent);
+  color: #C2410C;
   background: var(--color-accent-light);
   border: 1px solid var(--color-accent-mid);
   padding: 0.35rem 0.9rem;
@@ -873,15 +873,17 @@ ul { list-style: none; }
 .t-dot {
   width: 8px;
   height: 8px;
-  border-radius: 50%;
-  background: var(--color-border);
+  padding: 8px;
+  box-sizing: content-box;
+  background-clip: content-box;
+  background-color: var(--color-border);
   border: none;
+  border-radius: 50%;
   cursor: pointer;
-  transition: background var(--transition), width var(--transition);
-  padding: 0;
+  transition: background-color var(--transition), width var(--transition);
 }
 .t-dot.active {
-  background: var(--color-accent);
+  background-color: var(--color-accent);
   width: 24px;
   border-radius: 4px;
 }
@@ -1144,7 +1146,7 @@ footer {
   padding: 1.25rem 0;
   text-align: center;
   font-size: .82rem;
-  color: rgba(255,255,255,.4);
+  color: rgba(255,255,255,.75);
 }
 
 /* ═══════════════════════════════════════════

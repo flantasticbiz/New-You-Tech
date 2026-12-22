@@ -10,7 +10,7 @@
   .page-loader {
     position: fixed; top: 0; left: 0; width: 100%; height: 100%;
     background: var(--bg-dark); display: flex; align-items: center; justify-content: center;
-    z-index: 9999; animation: fadeOutUp 0.6s ease 2.4s forwards;
+    z-index: 9999; animation: fadeOutUp 0.5s ease 0.6s forwards;
   }
 
   .loader-content {
@@ -262,12 +262,12 @@
   }
 
   .btn-primary {
-    background: var(--accent); color: #fff; border: none; cursor: pointer;
+    background: #C2410C; color: #fff; border: none; cursor: pointer;
     padding: 12px 26px; border-radius: 7px; font-size: 15px; font-weight: 600;
     font-family: var(--font-body); transition: all .2s;
   }
 
-  .btn-primary:hover { background: #c44010; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(224, 77, 20, 0.3); }
+  .btn-primary:hover { background: #9A3412; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(224, 77, 20, 0.3); }
 
   .btn-outline {
     background: transparent; color: var(--accent);
@@ -334,7 +334,7 @@
 
   .section-label {
     font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
-    color: var(--accent); text-transform: uppercase; margin-bottom: 14px;
+    color: #C2410C; text-transform: uppercase; margin-bottom: 14px;
   }
 
   .who h2 {
@@ -345,7 +345,7 @@
   .who p { font-size: 15px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.75; }
 
   .orange-link {
-    color: var(--accent); font-size: 14px; font-weight: 600; text-decoration: none;
+    color: #C2410C; font-size: 14px; font-weight: 600; text-decoration: none;
     display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
     position: relative; transition: color 0.2s;
   }
@@ -355,7 +355,7 @@
     background: var(--accent); transition: width 0.3s ease;
   }
 
-  .orange-link:hover { color: #c44010; }
+  .orange-link:hover { color: #9A3412; }
   .orange-link:hover::after { width: 100%; }
 
   .who-img {
@@ -676,14 +676,17 @@
   .testi-dot {
     width: 8px;
     height: 8px;
+    padding: 8px;
+    box-sizing: content-box;
+    background-clip: content-box;
     border-radius: 50%;
-    background: #D1D5DB;
+    background-color: #D1D5DB;
     cursor: pointer;
     transition: all 0.3s ease;
   }
 
   .testi-dot.active {
-    background: var(--accent);
+    background-color: var(--accent);
     width: 24px;
     border-radius: 4px;
   }
@@ -778,20 +781,22 @@
     transition: all .3s ease;
     border: 1.5px solid rgba(224,77,20,0.2);
   }
+  .social-icons a svg { width: 16px; height: 16px; }
+  .hamburger svg { display: block; }
   .social-icons a:hover { 
     background: var(--accent); 
     color: #fff; 
     transform: translateY(-3px) scale(1.05);
     box-shadow: 0 8px 20px rgba(224, 77, 20, 0.3);
   }
-  .footer-col h4 { font-family: var(--font-head); font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
+  .footer-col h4, .footer-col h3 { font-family: var(--font-head); font-size: 13px; font-weight: 700; color: var(--white); letter-spacing: 1px; text-transform: uppercase; margin-bottom: 18px; }
   .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
   .footer-col ul li a { font-size: 13px; color: #9CA3AF; text-decoration: none; transition: color .2s; }
   .footer-col ul li a:hover { color: var(--accent); }
   .footer-col ul li { font-size: 13px; color: #9CA3AF; display: flex; align-items: center; gap: 8px; }
   .footer-bottom {
     border-top: 1px solid var(--border-dark); padding: 18px 0;
-    text-align: center; font-size: 12px; color: #6B7280;
+    text-align: center; font-size: 12px; color: #9CA3AF;
   }
   .footer-logo { display: flex; align-items: center; gap: 8px; }
   .footer-logo-icon {

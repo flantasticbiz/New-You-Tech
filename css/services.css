@@ -166,7 +166,7 @@
       font-weight: 600;
       letter-spacing: .12em;
       text-transform: uppercase;
-      color: var(--orange);
+      color: #C2410C;
       background: var(--orange-light);
       border-radius: 999px;
       padding: 4px 14px;
@@ -848,12 +848,12 @@
     }
     .social-icon:hover { background: var(--orange); color: #fff; transform: translateY(-2px); }
     .social-icon svg { width: 18px; height: 18px; fill: currentColor; }
-    .footer-col h4 {
+    .footer-col h4, .footer-col h3 {
       font-size: 12px;
       font-weight: 700;
       letter-spacing: .1em;
       text-transform: uppercase;
-      color: #6B7280;
+      color: #9CA3AF;
       margin-bottom: 16px;
     }
     .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
@@ -872,10 +872,12 @@
     }
     .contact-item svg { width: 15px; height: 15px; flex-shrink: 0; margin-top: 2px; stroke: #9CA3AF; fill: none; }
     .contact-item span { font-size: 13px; color: #9CA3AF; }
+    .contact-item a { color: #E5E7EB; text-decoration: none; }
+    .contact-item a:hover { color: var(--orange); }
     .footer-copy {
       text-align: center;
       font-size: 12px;
-      color: #4B5563;
+      color: #9CA3AF;
       border-top: 1px solid #1e2537;
       padding-top: 24px;
       max-width: 1200px;

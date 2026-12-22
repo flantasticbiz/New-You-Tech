@@ -12,9 +12,14 @@
     testiTrack.style.transform = 'translateX(' + (-currentTestiSlide * 100) + '%)';
     document.querySelectorAll('.testi-dot').forEach(function (dot, index) {
       dot.classList.toggle('active', index === currentTestiSlide);
-      dot.setAttribute('role', 'tab');
+      dot.setAttribute('role', 'button');
+      dot.setAttribute('tabindex', '0');
       dot.setAttribute('aria-label', 'Go to testimonial ' + (index + 1));
-      dot.setAttribute('aria-selected', index === currentTestiSlide ? 'true' : 'false');
+      if (index === currentTestiSlide) {
+        dot.setAttribute('aria-current', 'true');
+      } else {
+        dot.removeAttribute('aria-current');
+      }
     });
   }
 
@@ -23,6 +28,15 @@
     currentTestiSlide = index;
     updateCarouselPosition();
   };
+
+  document.querySelectorAll('.testi-dot').forEach(function (dot, index) {
+    dot.addEventListener('keydown', function (event) {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        window.goToSlide(index);
+      }
+    });
+  });
 
   if (totalTestiSlides > 1) {
     updateCarouselPosition();
@@ -39,7 +53,7 @@
     setTimeout(function () {
       loader.style.opacity = '0';
       loader.style.pointerEvents = 'none';
-    }, 2400);
+    }, 600);
   });
 
   /* ── Mobile menu ──────────────────────────────────────── */
@@ -48,7 +62,8 @@
     var hamburgerBtn = document.getElementById('hamburgerBtn');
     navLinks.classList.toggle('active');
     var open = navLinks.classList.contains('active');
-    hamburgerBtn.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    hamburgerBtn.innerHTML = open ? '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>' : '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+    hamburgerBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     hamburgerBtn.setAttribute('aria-expanded', String(open));
   };
 
@@ -56,7 +71,9 @@
     var navLinks = document.getElementById('navLinks');
     var hamburgerBtn = document.getElementById('hamburgerBtn');
     navLinks.classList.remove('active');
-    hamburgerBtn.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    hamburgerBtn.innerHTML = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+    hamburgerBtn.setAttribute('aria-label', 'Open menu');
+    hamburgerBtn.setAttribute('aria-expanded', 'false');
     hamburgerBtn.setAttribute('aria-expanded', 'false');
   };
 

@@ -292,7 +292,7 @@
         .badge {
             display: inline-block;
             background: rgba(242, 101, 34, 0.08);
-            color: var(--primary);
+            color: #C2410C;
             font-size: 0.75rem;
             font-weight: 700;
             letter-spacing: 0.05em;
@@ -329,7 +329,7 @@
         }
 
         .section-header .sub-label {
-            color: var(--primary);
+            color: #C2410C;
             font-size: 0.85rem;
             font-weight: 600;
             margin-bottom: 10px;
@@ -1154,6 +1154,16 @@
             display: flex;
             align-items: center;
             gap: 12px;
+        }
+
+        .footer-contact a {
+            color: #94A3B8;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-contact a:hover {
+            color: var(--primary);
         }
 
         .footer-bottom {
