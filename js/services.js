@@ -131,7 +131,7 @@
     countersStarted = true;
     document.querySelectorAll('.stat-num[data-target]').forEach(function (counter) {
       var target = parseInt(counter.getAttribute('data-target'), 10);
-      YT.animateCount(counter, target, target === 80 ? '%+' : '+', 2000);
+      YT.animateCount(counter, target, target === 80 ? '%' : '+', 2000);
     });
   }
 

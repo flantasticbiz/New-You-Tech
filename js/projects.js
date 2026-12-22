@@ -75,7 +75,7 @@
         if (!entry.isIntersecting) return;
         statCounters.forEach(function (stat) {
           var target = parseInt(stat.getAttribute('data-val') || stat.textContent.replace(/\D/g, ''), 10);
-          YT.animateCount(stat, target, /%/.test(stat.textContent) ? '%+' : '+', 1600);
+          YT.animateCount(stat, target, /%/.test(stat.textContent) ? '%' : '+', 1600);
         });
         observer.unobserve(entry.target);
       });
