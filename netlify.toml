@@ -1,0 +1,6 @@
+# Netlify settings for the You-Tech Africa website.
+# The site is static: no build command. Everything inside site/ is published as the web root.
+
+[build]
+  publish = "site"
+  command = ""

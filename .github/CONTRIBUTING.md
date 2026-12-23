@@ -19,7 +19,7 @@ report a problem, suggest an idea, or send a fix.
    ```
 
 3. Make your change. Follow the rules below.
-4. Check the site on your computer. See "Run locally" in the [README](README.md).
+4. Check the site on your computer. See "Run locally" in the [README](../README.md).
 5. Commit your change with a clear message:
 
    ```bash
@@ -30,9 +30,10 @@ report a problem, suggest an idea, or send a fix.
 
 ## Rules for changes
 
-- This site has no build step. Keep it that way.
-- Use the shared files first. Put shared styles in `css/base.css` and shared
-  logic in `js/main.js`.
+- This site has no build step. Keep it that way. Everything the browser
+  serves lives in `site/`; the repository root is for docs and config only.
+- Use the shared files first. Put shared styles in `site/assets/css/base.css` and
+  shared logic in `site/assets/js/main.js`.
 - Do not add a new library unless the project already uses it.
 - Keep the HTML valid and the pages accessible. Add `alt` text to every image.
 - Use real You-Tech Africa images. Do not add stock photos or made-up logos.

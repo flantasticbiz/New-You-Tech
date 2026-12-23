@@ -1,0 +1,23 @@
+# Force HTTPS on the apex domain and on www (host: Netlify)
+http://youtechafrica.com/*      https://youtechafrica.com/:splat      301!
+https://www.youtechafrica.com/* https://youtechafrica.com/:splat      301!
+http://www.youtechafrica.com/*  https://youtechafrica.com/:splat      301!
+
+# Pages live in pages/<name>/ but are served at clean URLs (rewrites, status 200).
+# dev-server.py at the repository root applies the same mapping locally.
+/            /pages/home/index.html      200
+/about       /pages/about/index.html     200
+/about/      /pages/about/index.html     200
+/services    /pages/services/index.html  200
+/services/   /pages/services/index.html  200
+/projects    /pages/projects/index.html  200
+/projects/   /pages/projects/index.html  200
+/contact     /pages/contact/index.html   200
+/contact/    /pages/contact/index.html   200
+
+# Old page URLs (pages moved into one folder each)
+/index.html       /           301
+/about-us.html    /about/     301
+/service.html     /services/  301
+/projects.html    /projects/  301
+/contact.html     /contact/   301

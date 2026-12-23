@@ -2,7 +2,7 @@
 
 [![Live site](https://img.shields.io/badge/live-youtechafrica.com-0A7B5B?style=flat-square&logo=googlechrome&logoColor=white)](https://youtechafrica.com)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](CONTRIBUTING.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen?style=flat-square)](.github/CONTRIBUTING.md)
 [![Made with HTML, CSS and JS](https://img.shields.io/badge/made%20with-HTML%20%7C%20CSS%20%7C%20JS-orange?style=flat-square)](#how-the-site-is-built)
 
 > **The official website of You-Tech Africa** — a tech-driven capacity-building
@@ -24,13 +24,13 @@ apply. Partners and clients can see our services and get in touch.
 
 ## 📄 Pages
 
-| Page | File | Styles | Script |
-| --- | --- | --- | --- |
-| Home | `index.html` | `css/home.css` | `js/index.js` |
-| About us | `about-us.html` | `css/about.css` | `js/about.js` |
-| Services | `service.html` | `css/services.css` | `js/services.js` |
-| Projects | `projects.html` | `css/projects.css` | `js/projects.js` |
-| Contact | `contact.html` | `css/contact.css` | `js/contact.js` |
+| Page | URL | File | Styles | Script |
+| --- | --- | --- | --- | --- |
+| Home | `/` | `site/pages/home/index.html` | `site/pages/home/home.css` | `site/pages/home/home.js` |
+| About us | `/about/` | `site/pages/about/index.html` | `site/pages/about/about.css` | `site/pages/about/about.js` |
+| Services | `/services/` | `site/pages/services/index.html` | `site/pages/services/services.css` | `site/pages/services/services.js` |
+| Projects | `/projects/` | `site/pages/projects/index.html` | `site/pages/projects/projects.css` | `site/pages/projects/projects.js` |
+| Contact | `/contact/` | `site/pages/contact/index.html` | `site/pages/contact/contact.css` | `site/pages/contact/contact.js` |
 
 - **Home** — who we are, services, programmes, impact numbers, events,
   testimonials and FAQ.
@@ -78,7 +78,7 @@ applies per cohort to help learners stay accountable.
 The site is a static site. It has no build step. Each page is one HTML file,
 one page stylesheet and one page script.
 
-Every page loads `css/base.css` and `js/main.js` first. Those files hold:
+Every page loads `site/assets/css/base.css` and `site/assets/js/main.js` first. Those files hold:
 
 - The shared design tokens (one palette, one font: **Plus Jakarta Sans**) and
   brand logo styles.
@@ -88,59 +88,76 @@ Every page loads `css/base.css` and `js/main.js` first. Those files hold:
 
 ## 📁 Project structure
 
+Everything the browser serves lives in `site/`, which Netlify publishes as the
+web root (see `netlify.toml`). The repository root holds only documentation and
+configuration. Each page is one folder in `site/pages/` holding its `index.html`, its
+stylesheet and its script. Netlify serves those folders at clean URLs through
+rewrite rules in `site/_redirects` (`/about/` shows `pages/about/index.html`). Everything shared between pages,
+the base stylesheet, the helper script and all images, lives in `site/assets/`.
+All paths in the HTML are root-relative (`/assets/images/...`,
+`/assets/css/base.css`), so pages must be viewed through a web server, not
+opened as files.
+
 ```text
 .
-├── index.html          Home page
-├── about-us.html       About us page
-├── service.html        Services page
-├── projects.html       Projects page
-├── contact.html        Contact page
-├── css/
-│   ├── base.css        Shared design tokens, logo, toast, dialog, FAQ
-│   ├── home.css        Home page styles
-│   ├── about.css       About page styles
-│   ├── services.css    Services page styles
-│   ├── projects.css    Projects page styles
-│   └── contact.css     Contact page styles
-├── js/
-│   ├── main.js         Shared helpers and FORM_ENDPOINT
-│   ├── index.js        Home page logic
-│   ├── about.js        About page logic
-│   ├── services.js     Services page logic
-│   ├── projects.js     Projects page logic
-│   └── contact.js      Contact page logic
-├── images/             Real site photos, logos and learner photos
-├── robots.txt          Crawler rules and sitemap link
-├── sitemap.xml         List of all pages for search engines
-├── CHANGELOG.md        List of changes
-├── CONTRIBUTING.md     How to help with the project
-├── CODE_OF_CONDUCT.md  Rules for our community
-├── SECURITY.md         How to report a security problem
-└── LICENSE             MIT license
+├── site/                   The website (published as the web root)
+│   ├── pages/
+│   │   ├── home/           Home      (/)           index.html  home.css  home.js
+│   │   ├── about/          About us  (/about/)     index.html  about.css  about.js
+│   │   ├── services/       Services  (/services/)  index.html  services.css  services.js
+│   │   ├── projects/       Projects  (/projects/)  index.html  projects.css  projects.js
+│   │   └── contact/        Contact   (/contact/)   index.html  contact.css  contact.js
+│   ├── assets/
+│   │   ├── css/base.css    Shared design tokens, logo, toast, dialog, FAQ
+│   │   ├── js/main.js      Shared helpers and FORM_ENDPOINT
+│   │   └── images/
+│   │       ├── logos/      Logo files and the favicon
+│   │       ├── social/     og-cover.jpg, the link preview image
+│   │       ├── team/       Team photos
+│   │       ├── learners/   Learner portraits and avatars
+│   │       ├── events/     Event photos, named by date
+│   │       ├── projects/   Learner project mockups
+│   │       ├── programmes/ Course and programme cover photos
+│   │       └── stock/      Stock photos used in the hero slider and path cards
+│   ├── _redirects          HTTPS, apex domain, page rewrites, old .html URLs
+│   ├── robots.txt          Crawler rules and sitemap link
+│   └── sitemap.xml         List of all pages for search engines
+├── docs/
+│   ├── ISSUES.md           Bugs, issues and concerns being tracked
+│   └── DESIGN-INSPIRATION.md  Design direction notes
+├── .github/                Issue and pull request templates, CONTRIBUTING,
+│                           CODE_OF_CONDUCT and SECURITY
+├── netlify.toml            Publish directory for Netlify
+├── dev-server.py           Local server that applies the page rewrites
+├── README.md               This file
+├── CHANGELOG.md            List of changes
+└── LICENSE                 MIT license
 ```
 
 ## 🚀 Run locally
 
 ```bash
-python3 -m http.server 3000
+python3 dev-server.py
 # then open http://localhost:3000/
 ```
 
-Or with any other static file server, serve the project root.
+The script serves `site/` and applies the same page rewrites as Netlify, so
+`/about/` works locally. A plain static file server would show the pages at
+`/pages/about/` instead. The Netlify CLI (`netlify dev`) also works.
 
 ## ✉️ Forms
 
 All forms (home, about, services, projects, contact) send JSON to one Formspree
 endpoint: `https://formspree.io/f/xrevazbn`.
 
-The endpoint is defined once, in `js/main.js` (`FORM_ENDPOINT`). To change it,
+The endpoint is defined once, in `site/assets/js/main.js` (`FORM_ENDPOINT`). To change it,
 edit that constant.
 
 ## 🔎 SEO files
 
 - `robots.txt` — allows all crawlers and points to the sitemap.
-- `sitemap.xml` — lists the five pages with their canonical `.html` URLs and
-  `lastmod` dates.
+- `sitemap.xml` — lists the five pages with their canonical folder URLs and
+  `lastmod` dates. `_redirects` sends the old `.html` URLs to the new ones.
 - Each page has a title, description, Open Graph and Twitter tags, and a
   canonical URL.
 
@@ -157,15 +174,24 @@ edit that constant.
 
 ## 🤝 Contributing
 
-We welcome fixes, ideas and content updates. Read [CONTRIBUTING.md](CONTRIBUTING.md)
+We welcome fixes, ideas and content updates. Read [CONTRIBUTING.md](.github/CONTRIBUTING.md)
 first. It tells you how to open an issue, send a pull request and follow the
-project rules. All contributors must follow the [Code of Conduct](CODE_OF_CONDUCT.md).
+project rules. All contributors must follow the [Code of Conduct](.github/CODE_OF_CONDUCT.md).
 
 See [CHANGELOG.md](CHANGELOG.md) for the list of changes.
 
 ## ♿ Accessibility notes
 
 - `alt` text is set on every image. Decorative images use `alt=""`.
+
+## 🖼️ Image notes
+
+- Image file names are lowercase kebab-case with no spaces, so they never need
+  percent-encoding in a URL.
+- Two JPG files are kept on purpose: `site/assets/images/social/og-cover.jpg` is the link
+  preview image and `site/assets/images/logos/logo-youtech.jpg` is the logo in the
+  structured data. Some social and search scrapers do not read WebP, so do not
+  delete or convert them.
 - FAQ triggers expose `aria-expanded`; dialogs set `role="dialog"` and close on
   Escape.
 - `:focus-visible` outlines are defined in `css/base.css`.

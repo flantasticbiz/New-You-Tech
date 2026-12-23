@@ -16,6 +16,22 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- One folder per page inside `site/pages/` (`home/`, `about/`, `services/`,
+  `projects/`, `contact/`), each with its `index.html`, stylesheet and script,
+  served at clean URLs through rewrite rules in `site/_redirects`. Added
+  `dev-server.py` for local runs. Page URLs
+  are now `/about/`, `/services/`, `/projects/` and `/contact/`; the old
+  `.html` URLs redirect with a 301. Shared styles, the helper script and all images live in `site/assets/`.
+  All paths are root-relative.
+- Moved the website into `site/`, published by Netlify as the web root via
+  `netlify.toml`. Moved CONTRIBUTING, CODE_OF_CONDUCT and SECURITY into
+  `.github/` and the issue tracker into `docs/`.
+- Renamed every image to lowercase kebab-case with no spaces and grouped the
+  `images/` folder by use: logos, social, team, learners, events, projects,
+  programmes and stock. All references updated.
+- Renamed page stylesheets and scripts to match their page file names:
+  `css/index.css`, `css/about-us.css`, `css/service.css`, `js/about-us.js`,
+  `js/service.js`.
 - Moved shared styles and scripts into `css/base.css` and `js/main.js`.
 - Each page now has its own stylesheet and script.
 - Rewrote the README for the official You-Tech Africa website.
