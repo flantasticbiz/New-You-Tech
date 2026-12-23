@@ -1,0 +1,331 @@
+/* ═══════════════════════════════════════════════════════════
+   You-Tech Africa — shared base styles
+   Loaded by every page before its page stylesheet.
+   One font family, one palette, shared UI pieces.
+═══════════════════════════════════════════════════════════ */
+
+:root {
+  /* Brand colours */
+  --color-primary: #0B1437;
+  --color-accent: #F26522;
+  --color-accent-dark: #D9531A;
+  --color-accent-light: #FFF4EE;
+  --color-accent-mid: #FDDCCC;
+  --color-accent-soft: #FF8A4C;
+  --white: #FFFFFF;
+
+  /* Legacy token names kept so page stylesheets stay compatible */
+  --primary-navy: #0B1437;
+  --navy: #0B1437;
+  --bg-dark: #0B1437;
+  --primary: #F26522;
+  --primary-rgb: 242, 101, 34;
+  --accent: #F26522;
+  --accent-light: #FF8A4C;
+  --orange: #F26522;
+  --orange-light: #FFF4EE;
+  --accent-orange: #F26522;
+  --accent-orange-hover: #D9531A;
+
+  /* Backgrounds */
+  --color-bg-light: #FFFFFF;
+  --color-bg-accent: #F9FAFB;
+  --bg-light: #F9F9F9;
+  --light-bg: #FCFCFC;
+  --light-gray: #F3F4F6;
+  --border-gray: #E5E7EB;
+  --bg-warm-start: #FFF5F0;
+  --bg-warm-end: #FFF0F5;
+
+  /* Text */
+  --color-text-dark: #0B1437;
+  --color-text-mid: #4A5568;
+  --color-text-light: #6B7280;
+  --text-dark: #0B1437;
+  --text-muted: #4B5563;
+  --text-gray: #4B5563;
+  --text-light: #9CA3AF;
+
+  /* Surfaces */
+  --color-border: #E2E8F0;
+  --border: #E2E8F0;
+  --color-card-bg: #FFFFFF;
+  --color-dark-card: #1A2340;
+  --card-dark: #161B28;
+  --navy-card: #161B28;
+  --border-dark: #252D3D;
+  --navy-border: #252D3D;
+
+  /* Type */
+  --font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-head: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-heading: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-main: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Shape, shadow, motion */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .08), 0 1px 2px rgba(0, 0, 0, .06);
+  --shadow-md: 0 4px 16px rgba(0, 0, 0, .08);
+  --shadow-lg: 0 12px 40px rgba(0, 0, 0, .1);
+  --transition: 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --transition-fast: 150ms ease;
+  --transition-base: 250ms ease;
+  --transition-slow: 350ms ease;
+  --nav-height: 68px;
+}
+
+/* ── Brand logo images ─────────────────────────────────── */
+img.brand-logo {
+  display: block;
+  height: 48px;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+img.brand-logo--icon {
+  height: 56px;
+  width: auto;
+}
+
+/* ── Keyboard focus ────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ── Toast notifications (shared by every form) ────────── */
+.yt-toast {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10050;
+  padding: 18px 44px 18px 22px;
+  border-radius: 12px;
+  font-family: var(--font);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: min(420px, calc(100vw - 40px));
+  box-shadow: 0 12px 40px rgba(0, 0, 0, .15);
+  animation: ytSlideInRight 0.4s ease forwards;
+}
+.yt-toast--success { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.yt-toast--error { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.yt-toast--info { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+.yt-toast__close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 28px;
+  height: 28px;
+  background: none;
+  border: none;
+  font-size: 18px;
+  line-height: 1;
+  color: inherit;
+  cursor: pointer;
+  opacity: .7;
+}
+.yt-toast__close:hover { opacity: 1; }
+.yt-toast.is-leaving { animation: ytSlideOutRight 0.35s ease forwards; }
+@keyframes ytSlideInRight {
+  from { opacity: 0; transform: translateX(100px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ytSlideOutRight {
+  from { opacity: 1; transform: translateX(0); }
+  to { opacity: 0; transform: translateX(100px); }
+}
+
+/* ── Application success dialog (shared by every form) ─── */
+.success-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(11, 20, 55, 0.7);
+  backdrop-filter: blur(8px);
+  z-index: 10040;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.success-dialog-overlay.is-visible { opacity: 1; pointer-events: auto; }
+.success-dialog {
+  background: #fff;
+  width: 100%;
+  max-width: 420px;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+  padding: 3rem 2.5rem;
+  text-align: center;
+  transform: translateY(40px) scale(0.85);
+  transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+.success-dialog-overlay.is-visible .success-dialog { transform: translateY(0) scale(1); }
+.success-icon {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: successPulse 0.6s ease-out;
+}
+@keyframes successPulse {
+  0% { transform: scale(0); opacity: 0; }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); opacity: 1; }
+}
+.success-dialog h3 {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--color-primary);
+  margin-bottom: 0.75rem;
+  line-height: 1.3;
+}
+.success-dialog p {
+  font-size: 0.95rem;
+  color: var(--color-text-mid);
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+.success-dialog p strong {
+  color: var(--color-accent);
+  font-weight: 700;
+}
+.success-subtext {
+  font-size: 0.88rem !important;
+  color: var(--color-text-light) !important;
+}
+.success-ok-btn {
+  margin-top: 2rem;
+  width: 100%;
+  justify-content: center;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .95rem 1.5rem;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font);
+  font-weight: 700;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background .2s ease, transform .2s ease;
+}
+.success-ok-btn:hover { background: var(--color-accent-dark); transform: translateY(-1px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .yt-toast { animation: none; }
+  .success-icon { animation: none; }
+  .success-dialog,
+  .success-dialog-overlay { transition: none; }
+}
+
+/* ── Skip to content link ──────────────────────────────── */
+.skip-link {
+  position: absolute;
+  left: 12px;
+  top: -60px;
+  z-index: 100000;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: var(--color-accent);
+  color: #fff;
+  font-family: var(--font);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .2);
+  transition: top .2s ease;
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 3px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* ── Visible focus for every interactive element ───────── */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ── Quick contact (header call + WhatsApp) ────────────── */
+.quick-contact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.quick-contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-family: var(--font);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+.quick-contact__link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+.quick-contact__link--call {
+  color: var(--color-primary);
+  background: #F1F5F9;
+  border-color: #D7DEE8;
+}
+.quick-contact__link--call:hover {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+.quick-contact__link--whatsapp {
+  color: #075E54;
+  background: #E7F9EF;
+  border-color: #B7EBCB;
+}
+.quick-contact__link--whatsapp:hover {
+  background: #075E54;
+  color: #fff;
+  border-color: #075E54;
+}
+@media (max-width: 520px) {
+  .quick-contact { gap: 6px; }
+  .quick-contact__link {
+    height: 36px;
+    padding: 0 9px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .quick-contact__link svg { width: 15px; height: 15px; }
+}
+@media (max-width: 350px) {
+  .quick-contact__label { display: none; }
+  .quick-contact__link { padding: 0 9px; }
+}

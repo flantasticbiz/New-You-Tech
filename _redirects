@@ -1,0 +1,4 @@
+# Force HTTPS on the apex domain and on www (host: Netlify)
+http://youtechafrica.com/*      https://youtechafrica.com/:splat      301!
+https://www.youtechafrica.com/* https://youtechafrica.com/:splat      301!
+http://www.youtechafrica.com/*  https://youtechafrica.com/:splat      301!
