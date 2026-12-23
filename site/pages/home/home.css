@@ -269,7 +269,10 @@
 
   .btn-primary:hover { background: #9A3412; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(224, 77, 20, 0.3); }
 
+  html { scroll-padding-top: var(--nav-height); }
+
   .btn-outline {
+    display: inline-block; line-height: normal; text-decoration: none;
     background: transparent; color: var(--accent);
     border: 1.5px solid var(--accent); cursor: pointer;
     padding: 12px 26px; border-radius: 7px; font-size: 15px; font-weight: 600;

@@ -14,19 +14,6 @@ How to use this file:
 
 ## Bugs (something is broken)
 
-- [ ] **B-01 · High · Home testimonial arrows throw an error.**
-  Where: `site/pages/home/index.html` lines 498 to 499.
-  The previous and next buttons call `moveCarousel()`, which no script defines.
-  Clicking either arrow throws a ReferenceError and nothing moves. Only the
-  dots and the 8-second auto-advance work.
-  Fix: define `moveCarousel(step)` in `site/pages/home/home.js` on top of the existing
-  `goToSlide`, or remove the arrows.
-
-- [ ] **B-02 · Medium · "Explore our Programs" button does nothing.**
-  Where: `site/pages/home/index.html` line 198.
-  The hero's second button has no handler and no link.
-  Fix: make it a link to the courses section or to `site/pages/services/index.html`.
-
 - [ ] **B-03 · Medium · Mentor and partner CTAs open the student application form.**
   Where: `site/pages/home/index.html` lines 537 and 547; `site/pages/home/home.js` lines 155 to 163.
   "Become A Mentor" and "Partner With Us" open the same modal as "Apply Now"
@@ -42,12 +29,6 @@ How to use this file:
   The script builds the payload by id, so it works with JS, but the browser
   has nothing to submit natively and autofill works worse.
   Fix: add `name` attributes that match the other forms.
-
-- [ ] **B-05 · Low · Second event card shows the wrong photo.**
-  Where: `site/pages/home/index.html` line 418.
-  The second event card's `<img>` is the same file as the first card's, while
-  its background image is a different screenshot.
-  Fix: point the `<img>` at `Screenshot 2026-01-31 at 6.04.16 PM.webp`.
 
 ## Issues (works, but wrong, inconsistent or hard to maintain)
 
@@ -75,17 +56,7 @@ How to use this file:
   Fix: add the role and `aria-modal`, focus the first field on open, return
   focus to the trigger on close.
 
-- [ ] **I-04 · Medium · Testimonial photos on Home have placeholder alt text.**
-  Where: `site/pages/home/index.html` lines 445, 458, 471 and 484.
-  The alt text is "Student 1" to "Student 4" instead of the person's name.
-  Fix: use "Portrait of Chima Worlu" and so on, matching the hero avatars.
-
 ### Markup and content
-
-- [ ] **I-05 · Medium · Typos in Home page copy.**
-  Where: `site/pages/home/index.html` lines 195, 449, 475 and 488.
-  "mentorship need to thrive" should be "needed"; "You-Tech Afica";
-  "collaboration ," has a stray space; "producct designer"; "fleible enugh".
 
 - [ ] **I-06 · Medium · Hero badge and stats disagree on learner numbers.**
   Where: `site/pages/home/index.html` lines 192 and 390.
@@ -112,11 +83,6 @@ How to use this file:
 - [ ] **I-10 · Low · Course "Apply Now" links use `href="#"`.**
   Where: `site/pages/home/index.html` lines 298, 311, 324 and 337.
   Harmless with JS, but they are buttons dressed as links.
-
-- [ ] **I-11 · Low · JSON-LD advertises a site search that does not exist.**
-  Where: `site/pages/home/index.html` lines 76 to 83.
-  The `SearchAction` points at `?s=` on a static site with no search.
-  Fix: remove the `potentialAction` block.
 
 ### Consistency and maintainability
 
@@ -184,10 +150,6 @@ How to use this file:
   Where: `site/pages/contact/contact.css` lines 15 and 108; `site/pages/services/services.css` line 9.
   These repeat the font stack instead of using `var(--font)` from
   `site/assets/css/base.css`.
-
-- [ ] **I-19 · Low · Duplicate line.**
-  Where: `site/pages/home/home.js` lines 76 to 77.
-  `aria-expanded` is set to "false" twice.
 
 - [ ] **I-20 · Low · Legacy token aliases in the shared stylesheet.**
   Where: `site/assets/css/base.css` lines 17 to 28, plus the duplicate text and surface
@@ -268,4 +230,48 @@ Added as they come up, numbered C-01 onwards, same format as above.
 
 Move items here when they are done, with the commit hash.
 
-(none yet)
+- [x] **B-01 · High · Home testimonial arrows throw an error.**
+  Where: `site/pages/home/index.html` lines 498 to 499.
+  The previous and next buttons call `moveCarousel()`, which no script defines.
+  Clicking either arrow throws a ReferenceError and nothing moves. Only the
+  dots and the 8-second auto-advance work.
+  Fix: define `moveCarousel(step)` in `site/pages/home/home.js` on top of the existing
+  `goToSlide`, or remove the arrows.
+  Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
+
+- [x] **B-02 · Medium · "Explore our Programs" button does nothing.**
+  Where: `site/pages/home/index.html` line 198.
+  The hero's second button has no handler and no link.
+  Fix: make it a link to the courses section or to `site/pages/services/index.html`.
+  Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
+
+- [x] **B-05 · Low · Second event card shows the wrong photo.**
+  Where: `site/pages/home/index.html` line 418.
+  The second event card's `<img>` is the same file as the first card's, while
+  its background image is a different screenshot.
+  Fix: point the `<img>` at `Screenshot 2026-01-31 at 6.04.16 PM.webp`.
+  Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
+
+- [x] **I-04 · Medium · Testimonial photos on Home have placeholder alt text.**
+  Where: `site/pages/home/index.html` lines 445, 458, 471 and 484.
+  The alt text is "Student 1" to "Student 4" instead of the person's name.
+  Fix: use "Portrait of Chima Worlu" and so on, matching the hero avatars.
+  Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
+
+- [x] **I-05 · Medium · Typos in Home page copy.**
+  Where: `site/pages/home/index.html` lines 195, 449, 475 and 488.
+  "mentorship need to thrive" should be "needed"; "You-Tech Afica";
+  "collaboration ," has a stray space; "producct designer"; "fleible enugh".
+  Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
+
+- [x] **I-11 · Low · JSON-LD advertises a site search that does not exist.**
+  Where: `site/pages/home/index.html` lines 76 to 83.
+  The `SearchAction` points at `?s=` on a static site with no search.
+  Fix: remove the `potentialAction` block.
+  Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
+
+- [x] **I-19 · Low · Duplicate line.**
+  Where: `site/pages/home/home.js` lines 76 to 77.
+  `aria-expanded` is set to "false" twice.
+  Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
+
