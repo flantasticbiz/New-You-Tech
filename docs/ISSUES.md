@@ -245,14 +245,17 @@ Move items here when they are done, with the commit hash.
   Fix: make it a link to the courses section or to `site/pages/services/index.html`.
   Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
 
-- [ ] **B-05 · Low · Second event card shows the wrong photo.**
-  Where: `site/pages/home/index.html` line 418.
-  The second event card's `<img>` is the same file as the first card's, while
-  its background image is a different screenshot.
-  Fix: point the `<img>` at `Screenshot 2026-01-31 at 6.04.16 PM.webp`.
-  Set aside 2026-12-23: the owner asked to keep the events section exactly as
-  it was (same images and sizes). Reverted after the first fix commit. Leave
-  for the team to decide which photo belongs here.
+- [x] **B-05 · Low · Event cards showed a zoomed crop instead of the photo.**
+  Where: `site/pages/home/index.html` events section; `site/pages/home/home.css`
+  `.event-card`.
+  Root cause: on the live site the `<img>` inside each card never loaded (a
+  broken path), so visitors saw the card's CSS background photo scaled to fill.
+  In the repo the image path works, so the full-size image rendered inside the
+  180px card and overflowed as a zoomed crop, and the second card used the
+  first card's file.
+  Fixed 2026-12-23: each card now has one real `<img>` of its own event photo,
+  filling the card with `object-fit: cover`, lazy-loaded and with alt text.
+  Looks as the live site did. Commit "Show each event card's own photo".
 
 - [x] **I-04 · Medium · Testimonial photos on Home have placeholder alt text.**
   Where: `site/pages/home/index.html` lines 445, 458, 471 and 484.
