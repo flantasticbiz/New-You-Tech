@@ -407,7 +407,7 @@
     </div>
     <div class="event-card fade-in-up stagger-2" style="background-image: url('/assets/images/events/online-class-2026-01-31.webp');">
       <div>
-        <img src="/assets/images/events/online-class-2026-01-31.webp" alt="" loading="lazy" decoding="async" width="1000" height="411">
+        <img src="/assets/images/events/event-2026-02-07.webp" alt="" loading="lazy" decoding="async" width="1000" height="459">
       </div>
       <!-- <div class="event-title">Tech Career in Africa Panel</div>
       <div class="event-sub">Live Stream · Open to all</div> -->
@@ -485,18 +485,16 @@
       </div>
     </div>
 
-    <!-- CAROUSEL NAVIGATION -->
-    <div class="testi-arrows">
+    <!-- CAROUSEL NAVIGATION: previous arrow, dots, next arrow, centred -->
+    <div class="testi-nav">
       <button class="testi-arrow prev" type="button" onclick="moveCarousel(-1)" aria-label="Previous testimonial"></button>
+      <div class="testi-dot-indicator" id="testiDotIndicator">
+        <span class="testi-dot active" onclick="goToSlide(0)"></span>
+        <span class="testi-dot" onclick="goToSlide(1)"></span>
+        <span class="testi-dot" onclick="goToSlide(2)"></span>
+        <span class="testi-dot" onclick="goToSlide(3)"></span>
+      </div>
       <button class="testi-arrow next" type="button" onclick="moveCarousel(1)" aria-label="Next testimonial"></button>
-    </div>
-
-    <!-- DOT INDICATORS -->
-    <div class="testi-dot-indicator" id="testiDotIndicator">
-      <span class="testi-dot active" onclick="goToSlide(0)"></span>
-      <span class="testi-dot" onclick="goToSlide(1)"></span>
-      <span class="testi-dot" onclick="goToSlide(2)"></span>
-      <span class="testi-dot" onclick="goToSlide(3)"></span>
     </div>
   </div>
 </section>

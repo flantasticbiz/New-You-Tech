@@ -633,13 +633,12 @@
   .testi-role { font-size: 13px; color: var(--text-muted); }
 
   /* CAROUSEL NAVIGATION ARROWS */
-  .testi-arrows {
+  .testi-nav {
     display: flex;
-    gap: 12px;
-    position: absolute;
-    bottom: -60px;
-    right: 0;
-    z-index: 10;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 28px;
   }
 
   .testi-arrow {
@@ -668,12 +667,8 @@
 
   .testi-dot-indicator {
     display: flex;
+    align-items: center;
     gap: 8px;
-    position: absolute;
-    bottom: -60px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 10;
   }
 
   .testi-dot {
@@ -987,21 +982,7 @@
     .stats-grid { grid-template-columns: repeat(3,1fr); }
     .testi-card { grid-template-columns: 1fr; }
     .testi-portrait { width: 100%; height: 220px; }
-    .testi-arrows {
-      position: relative;
-      bottom: auto;
-      right: auto;
-      justify-content: center;
-      margin-top: 24px;
-    }
-    .testi-dot-indicator {
-      position: relative;
-      bottom: auto;
-      left: auto;
-      transform: none;
-      justify-content: center;
-      margin-top: 16px;
-    }
+    .testi-nav { gap: 14px; margin-top: 20px; }
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .modal-content { padding: 40px 24px; }
   }

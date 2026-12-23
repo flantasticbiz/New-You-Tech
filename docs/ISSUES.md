@@ -245,12 +245,14 @@ Move items here when they are done, with the commit hash.
   Fix: make it a link to the courses section or to `site/pages/services/index.html`.
   Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
 
-- [x] **B-05 · Low · Second event card shows the wrong photo.**
+- [ ] **B-05 · Low · Second event card shows the wrong photo.**
   Where: `site/pages/home/index.html` line 418.
   The second event card's `<img>` is the same file as the first card's, while
   its background image is a different screenshot.
   Fix: point the `<img>` at `Screenshot 2026-01-31 at 6.04.16 PM.webp`.
-  Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
+  Set aside 2026-12-23: the owner asked to keep the events section exactly as
+  it was (same images and sizes). Reverted after the first fix commit. Leave
+  for the team to decide which photo belongs here.
 
 - [x] **I-04 · Medium · Testimonial photos on Home have placeholder alt text.**
   Where: `site/pages/home/index.html` lines 445, 458, 471 and 484.
