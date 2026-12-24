@@ -133,8 +133,7 @@ opened as files.
 │   ├── robots.txt          Crawler rules and sitemap link
 │   └── sitemap.xml         List of all pages for search engines
 ├── docs/
-│   ├── ISSUES.md           Bugs, issues and concerns being tracked
-│   ├── HANDOVER.md         What the fix/site-issues branch changed and what is left
+│   ├── HANDOVER.md         Review and handover: what was found, fixed and left (also as PDF)
 │   └── DESIGN-INSPIRATION.md  Design direction notes
 ├── .github/                Issue and pull request templates, CONTRIBUTING,
 │                           CODE_OF_CONDUCT and SECURITY
