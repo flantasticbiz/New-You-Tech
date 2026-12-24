@@ -71,7 +71,8 @@ How to use this file:
 
 - [ ] **I-21 · Low · Icons are handled two ways.**
   Projects loads Font Awesome 6.4.0 from a CDN for 45 icons; the other four
-  pages use inline SVG and emoji.
+  pages use inline SVG. (The emoji icons in the service cards and the footer
+  contact list were replaced with inline SVG on 2026-12-24.)
   Fix: pick one approach. Inline SVG avoids the extra request.
 
 ## Concerns raised in discussion

@@ -21,6 +21,7 @@ The full list of findings, with what was fixed and what is open, is in
 | Show each event card's own photo | The event photos fill their cards again, as on the live site, but with real images that lazy-load. |
 | Share one nav, footer, loader, FAQ, CTA and application modal | The parts every page repeats are now one set of markup, one stylesheet block and one script. See "Working with the shared parts" below. |
 | Cache static files on Netlify and drop the loader delay | `site/_headers` sets cache rules. The loader hides as soon as the page has loaded. |
+| Replace emoji icons with line icons | The four service-card icons on Home and Services, and the three footer contact bullets, are inline SVG in the brand orange. They now render the same on every device. |
 
 Size: the site went from 11,298 lines to 7,171 with no change to how the
 home page renders. The other four pages now show the home page's header,

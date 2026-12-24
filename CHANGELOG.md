@@ -16,6 +16,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- The service-card icons and the footer contact bullets are inline SVG line
+  icons in the brand orange instead of emoji, so they look the same on every
+  device.
 - `site/_headers` tells Netlify to cache images for a year and stylesheets
   and scripts for an hour (refreshed in the background after that), so repeat
   visits stop re-asking for every file. Pages are always revalidated.
