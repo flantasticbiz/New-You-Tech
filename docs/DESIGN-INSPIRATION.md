@@ -26,6 +26,8 @@ You-Tech keeps its navy and orange but borrows the plain marketing grammar of Ta
 
 ## Button system
 
+> Applied on 2026-12-24 under the site's `yt-` names: `.yt-btn`, `.yt-btn--primary`, `.yt-btn--secondary`, `.yt-btn--lg`, `.yt-btn--block`, `.yt-link`, `.yt-link__arrow`, `.yt-link--on-dark`. Variants not yet needed (inverse, soft, icon-only, on-dark secondary) were left out. The rest of this document is still a proposal.
+
 One component in `site/assets/css/base.css`. Delete the per-page button rules listed above, the ripple script and every translateY lift. Two sizes only: md (40px) for nav, cards, forms and the modal; lg (48px) for the hero and the final CTA panel. Icons inside buttons are inline SVG, `fill: currentColor`, `aria-hidden="true"`, 16px at md and 20px at lg.
 
 Shared base, used by tier 1 and tier 2:

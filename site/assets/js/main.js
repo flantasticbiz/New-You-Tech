@@ -8,7 +8,6 @@
      initFaq(options)          single-open FAQ accordion
      revealOnScroll(options)   add a class when elements scroll into view
      animateCount(el, to, suffix, ms)
-     initRipple(selector)      click ripple on buttons
     openApplicationForm(program) / closeApplicationForm()
    It also runs the shared page chrome (loader, nav, FAQ,
    application modal) found on every page.
@@ -205,28 +204,9 @@
     requestAnimationFrame(step);
   }
 
-  /* ── Button ripple ───────────────────────────────────── */
-  function initRipple(selector) {
-    document.addEventListener('click', function (event) {
-      var button = event.target.closest(selector);
-      if (!button || button.disabled) return;
-      if (getComputedStyle(button).position === 'static') button.style.position = 'relative';
-      var rect = button.getBoundingClientRect();
-      var size = Math.max(rect.width, rect.height);
-      var ripple = document.createElement('span');
-      ripple.className = 'ripple';
-      ripple.style.width = ripple.style.height = size + 'px';
-      ripple.style.left = (event.clientX - rect.left - size / 2) + 'px';
-      ripple.style.top = (event.clientY - rect.top - size / 2) + 'px';
-      button.appendChild(ripple);
-      ripple.addEventListener('animationend', function () { ripple.remove(); });
-      setTimeout(function () { ripple.remove(); }, 800);
-    });
-  }
-
   /* ── Shared page chrome ──────────────────────────────── */
-  /* Loader, navigation, application modal, FAQ and button
-     ripple. The markup is the same on every page, so this
+  /* Loader, navigation, application modal and FAQ.
+     The markup is the same on every page, so this
      runs once here instead of once per page script. */
   var PROGRAM_MAP = {
     'Product Design': 'Product Design',
@@ -350,8 +330,6 @@
     /* FAQ accordion */
     initFaq({ items: '.yt-faq__item', trigger: '.yt-faq__q', openClass: 'is-open' });
 
-    /* Button ripple */
-    initRipple('.yt-btn');
   }
 
   initChrome();
@@ -367,7 +345,6 @@
     initFaq: initFaq,
     revealOnScroll: revealOnScroll,
     animateCount: animateCount,
-    initRipple: initRipple,
     openApplicationForm: openApplicationForm,
     closeApplicationForm: closeApplicationForm
   };

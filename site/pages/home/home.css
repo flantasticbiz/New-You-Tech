@@ -126,20 +126,7 @@ body { font-family: var(--font-body); background: var(--white); color: var(--tex
 
 .who p { font-size: 15px; color: var(--text-muted); margin-bottom: 12px; line-height: 1.75; }
 
-.orange-link {
-    color: #C2410C; font-size: 14px; font-weight: 600; text-decoration: none;
-    display: inline-flex; align-items: center; gap: 6px; margin-top: 8px;
-    position: relative; transition: color 0.2s;
-  }
-
-.orange-link::after {
-    content: ''; position: absolute; bottom: -3px; left: 0; width: 0; height: 2px;
-    background: var(--accent); transition: width 0.3s ease;
-  }
-
-.orange-link:hover { color: #9A3412; }
-
-.orange-link:hover::after { width: 100%; }
+.who .yt-link, .svc-card .yt-link, .prog-body .yt-link, .path-body .yt-link { margin-top: 8px; }
 
 .who-img {
     width: 100%; height: 340px; border-radius: 14px; overflow: hidden;
@@ -187,7 +174,6 @@ body { font-family: var(--font-body); background: var(--white); color: var(--tex
     background: var(--card-dark); border: 1px solid var(--border-dark);
     border-radius: 12px; padding: 28px 22px;
     transition: all .3s ease;
-    cursor: pointer;
   }
 
 .svc-card:hover {
@@ -210,8 +196,6 @@ body { font-family: var(--font-body); background: var(--white); color: var(--tex
 
 .svc-card p { font-size: 13px; color: #9CA3AF; line-height: 1.65; margin-bottom: 16px; }
 
-.svc-card .orange-link { font-size: 13px; }
-
 .courses { background: var(--white); padding: 70px 5%; }
 
 .courses-header { text-align: center; margin-bottom: 44px; }
@@ -227,6 +211,7 @@ body { font-family: var(--font-body); background: var(--white); color: var(--tex
 
 .course-card {
     border-radius: 12px; overflow: hidden; background: var(--white); border: 1px solid #E5E7EB;
+    display: flex; flex-direction: column;
     transition: all .3s ease;
   }
 
@@ -246,7 +231,9 @@ body { font-family: var(--font-body); background: var(--white); color: var(--tex
     width: 100%; height: 100%; object-fit: cover;
   }
 
-.course-body { padding: 18px 16px; }
+.course-body { padding: 18px 16px; flex: 1; display: flex; flex-direction: column; }
+
+.course-body .yt-btn { margin-top: auto; }
 
 .course-body h3 { font-family: var(--font-head); font-size: 16px; font-weight: 700; color: var(--text-dark); margin-bottom: 6px; }
 

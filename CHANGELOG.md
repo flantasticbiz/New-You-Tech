@@ -16,6 +16,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- One button component for all five pages (`.yt-btn` with `--primary`,
+  `--secondary`, `--lg`, `--block`; `.yt-link` for text links with an
+  arrow). Colour-only hover; the lifts and the click ripple are gone. Course
+  cards get a full-width Apply Now button; service cards are no longer
+  clickable as a whole.
 - The service-card icons and the footer contact bullets are inline SVG line
   icons in the brand orange instead of emoji, so they look the same on every
   device.

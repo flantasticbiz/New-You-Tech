@@ -86,7 +86,7 @@ Every page loads `site/assets/css/base.css` and `site/assets/js/main.js` first. 
   (`.yt-btn`), FAQ, call-to-action banner, application modal and footer. Their
   CSS classes start with `yt-`, and `main.js` wires them up (`initChrome`).
 - The toast message and the success dialog.
-- The FAQ accordion, scroll reveal, number counters and the ripple effect.
+- The FAQ accordion, scroll reveal and number counters.
 - One Formspree form helper for all forms.
 
 The markup of those shared parts is copied into each page's `index.html`
