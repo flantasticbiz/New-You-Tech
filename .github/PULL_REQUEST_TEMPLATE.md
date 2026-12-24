@@ -11,7 +11,7 @@
 
 ## How to check it
 
-<!-- Steps a reviewer can follow. Example: Open service.html. Scroll to the FAQ. -->
+<!-- Steps a reviewer can follow. Example: Open /services/. Scroll to the FAQ. -->
 
 1.
 2.
