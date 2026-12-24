@@ -141,48 +141,40 @@
 <body>
 <a class="skip-link" href="#main-content">Skip to main content</a>
 
-    <!-- PAGE LOADER PRELOADER OVERLAY -->
-    <div id="preloader">
-        <div class="loader-container">
-            <div class="loader-logo-box">
-                <img src="/assets/images/logos/logo-youtech-tagline.webp" class="brand-logo brand-logo--icon" alt="You-Tech Africa" loading="eager" decoding="async" width="400" height="241">
-            </div>
-            <h2 class="loader-text">Loading Experience</h2>
-            <div class="loader-bar"></div>
-        </div>
+<!-- ══ PAGE LOADER (shared: assets/css/base.css, assets/js/main.js) ══ -->
+<div class="yt-loader" aria-hidden="true">
+  <div class="yt-loader__content">
+    <div class="yt-loader__logo">
+      <img src="/assets/images/logos/logo-youtech-tagline.webp" class="brand-logo brand-logo--icon" alt="" loading="eager" decoding="async" width="400" height="241">
     </div>
+    <p class="yt-loader__text">Loading Experience</p>
+    <div class="yt-loader__bar"></div>
+  </div>
+</div>
 
-    <!-- STICKY TOP NAVIGATION BAR -->
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="/" class="utech-logo" aria-label="You-Tech Africa home">
-                <!-- <div class="logo-box">
-                </div> -->
-                <img src="/assets/images/logos/logo-youtech-tagline.webp" class="brand-logo" alt="You-Tech Africa" loading="eager" decoding="async" width="400" height="241">
-            </a>
-            
-            <ul class="nav-links" id="nav-links">
-                <li><a href="/" class="nav-link">Home</a></li>
-                <li><a href="/about/" class="nav-link">About Us</a></li>
-                <li><a href="/services/" class="nav-link">Services</a></li>
-                <li><a href="/projects/" class="nav-link active">Projects</a></li>
-                <li><a href="/contact/" class="nav-link">Contact Us</a></li>
-                <li class="mobile-only-cta">
-                    <button class="nav-cta-mobile open-application-form">Apply Now <i class="fa-solid fa-chevron-right"></i></button>
-                </li>
-            </ul>
-
-            <button class="nav-cta open-application-form">Apply Now <i class="fa-solid fa-chevron-right"></i></button>
-
-            <div class="quick-contact" role="group" aria-label="Quick contact">
-              <a class="quick-contact__link quick-contact__link--call" href="tel:+2348035174814" aria-label="Call You-Tech Africa on +234 803 517 4814"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.07 9.81 19.79 19.79 0 0 1 0 1.17 2 2 0 0 1 2 0h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 7.91a16 16 0 0 0 6.72 6.72l1.27-.76a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="quick-contact__label">Call</span></a>
-              <a class="quick-contact__link quick-contact__link--whatsapp" href="https://wa.me/2348035174814?text=Hello%20You-Tech%20Africa%2C%20I%20would%20like%20to%20ask%20about%20your%20programmes." target="_blank" rel="noopener" aria-label="Chat with You-Tech Africa on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="quick-contact__label">WhatsApp</span></a>
-            </div>
-            <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Toggle Navigation" aria-expanded="false">
-                <i class="fa-solid fa-bars" id="menu-icon"></i>
-            </button>
-        </div>
-    </nav>
+<!-- ══ NAVIGATION (shared: assets/css/base.css, assets/js/main.js) ══ -->
+<nav class="yt-nav" aria-label="Main navigation">
+  <a class="yt-nav__brand" href="/" title="You-Tech Africa home">
+    <img src="/assets/images/logos/logo-youtech-tagline.webp" class="brand-logo" alt="You-Tech Africa" loading="eager" decoding="async" width="400" height="241">
+  </a>
+  <ul class="yt-nav__links" id="navLinks">
+    <li><a href="/">Home</a></li>
+    <li><a href="/about/">About Us</a></li>
+    <li><a href="/services/">Services</a></li>
+    <li><a href="/projects/" class="active" aria-current="page">Projects</a></li>
+    <li><a href="/contact/">Contact Us</a></li>
+    <li class="yt-nav__mobile-only"><button class="yt-btn yt-btn--nav" type="button" data-apply>Apply Now</button></li>
+  </ul>
+  <button class="yt-btn yt-btn--nav yt-nav__cta" type="button" data-apply>Apply Now</button>
+  <div class="quick-contact" role="group" aria-label="Quick contact">
+    <a class="quick-contact__link quick-contact__link--call" href="tel:+2348035174814" aria-label="Call You-Tech Africa on +234 803 517 4814"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 3.07 9.81 19.79 19.79 0 0 1 0 1.17 2 2 0 0 1 2 0h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 7.91a16 16 0 0 0 6.72 6.72l1.27-.76a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span class="quick-contact__label">Call</span></a>
+    <a class="quick-contact__link quick-contact__link--whatsapp" href="https://wa.me/2348035174814?text=Hello%20You-Tech%20Africa%2C%20I%20would%20like%20to%20ask%20about%20your%20programmes." target="_blank" rel="noopener" aria-label="Chat with You-Tech Africa on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg><span class="quick-contact__label">WhatsApp</span></a>
+  </div>
+  <button class="yt-nav__toggle" id="navToggle" type="button" aria-label="Open menu" aria-controls="navLinks" aria-expanded="false">
+    <svg class="yt-nav__icon yt-nav__icon--menu" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    <svg class="yt-nav__icon yt-nav__icon--close" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+  </button>
+</nav>
 
     <!-- HERO SECTION -->
     <main id="main-content" tabindex="-1">
@@ -447,234 +439,150 @@
         </div>
     </section>
 
-    <!-- FAQ SECTION -->
-    <section class="faq-section">
-        <div class="container">
-            <div class="section-header">
-                <span class="sub-label">GOT QUESTIONS? WE'VE GOT ANSWERS</span>
-                <h2>Everything you need to know about getting started</h2>
-            </div>
-
-            <div class="faq-accordion">
-                <!-- FAQ 1 -->
-                <div class="faq-row">
-                    <button class="faq-trigger">
-                        <span>Who can join You-Tech Africa?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon-indicator"></i>
-                    </button>
-                    <div class="faq-content">
-                        <p>You-Tech Africa?
-You-Tech Africa is open to young Africans between the ages of 16 and 25 who are passionate about learning tech skills, growing their careers, and gaining real-world experience.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ 2 -->
-                <div class="faq-row">
-                    <button class="faq-trigger">
-                        <span>Do I need prior experience in tech to apply?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon-indicator"></i>
-                    </button>
-                    <div class="faq-content">
-                        <p>No, prior experience is not required. Our programs are beginner-friendly and designed to guide learners from the fundamentals to practical application.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ 3 -->
-                <div class="faq-row">
-                    <button class="faq-trigger">
-                        <span>What kind of skills can I learn?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon-indicator"></i>
-                    </button>
-                    <div class="faq-content">
-                        <p>We offer training in Product Design, Frontend Development, Data Analysis, Product Management and other in-demand tech skills focused on preparing learners for the digital economy.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ 4 -->
-                <div class="faq-row">
-                    <button class="faq-trigger">
-                        <span>Is mentorship available?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon-indicator"></i>
-                    </button>
-                    <div class="faq-content">
-                        <p>Yes. We provide mentorship, coaching, and internship opportunities where learners work on real-world projects and receive guidance from experienced professionals.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ 5 -->
-                <div class="faq-row">
-                    <button class="faq-trigger">
-                        <span>Are the programs free or paid?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon-indicator"></i>
-                    </button>
-                    <div class="faq-content">
-                        <p> Our programs are scholarship-based and completely free. However, we require a small commitment fee to encourage accountability and active participation from learners throughout the programme. Full details are usually shared during each cohort application process.</p>
-                    </div>
-                </div>
-
-                <!-- FAQ 6 -->
-                <div class="faq-row">
-                    <button class="faq-trigger">
-                        <span>How do I join You-Tech Africa?</span>
-                        <i class="fa-solid fa-chevron-down faq-icon-indicator"></i>
-                    </button>
-                    <div class="faq-content">
-                        <p>You can join by applying through our website when applications for a new cohort are open. Follow our social media platforms and community channels for updates and announcements. </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- CALL TO ACTION -->
-    <section class="cta-section">
-        <div class="container">
-            <div class="cta-inner-box">
-                <span class="sub-label">START YOUR JOURNEY INTO TECH TODAY</span>
-                <h2 class="cta-title">At You-Tech Africa, you're not learning alone</h2>
-                <p class="cta-desc">Join a growing community of young Africans building skills, gaining experience, and creating opportunities in the digital world.</p>
-                <div class="cta-actions">
-                    <button class="btn-cta-primary open-application-form">Apply Now <i class="fa-solid fa-chevron-right"></i></button>
-                    <a href="https://chat.whatsapp.com/IFiL8mY2Zr12xbhJTv595r?mode=gi_t" class="btn-cta-secondary" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Join Our WhatsApp Community</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- APPLICATION MODAL -->
-    <div class="modal-overlay" id="applicationModal">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h2 class="modal-title">Join You-Tech Africa</h2>
-                <button class="modal-close close-application-form" aria-label="Close modal">&times;</button>
-            </div>
-
-            <form id="applicationForm" class="application-form">
-                <div class="form-info-box">
-                    <i class="fa-solid fa-info-circle"></i>
-                    <p>Our team will contact you within <strong>48 hours</strong> to discuss your application and next steps.</p>
-                </div>
-
-                <div id="successMessage" class="form-success" style="display: none;">
-                    ✓ Thank you! Your application has been submitted successfully. We'll be in touch soon!
-                </div>
-
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="firstName">First Name *</label>
-                        <input type="text" id="firstName" name="firstName" required>
-                        <div class="form-error" id="firstNameError"></div>
-                    </div>
-                    <div class="form-group">
-                        <label for="lastName">Last Name *</label>
-                        <input type="text" id="lastName" name="lastName" required>
-                        <div class="form-error" id="lastNameError"></div>
-                    </div>
-                </div>
-
-                <div class="form-group">
-                    <label for="email">Email Address *</label>
-                    <input type="email" id="email" name="email" required>
-                    <div class="form-error" id="emailError"></div>
-                </div>
-
-                <div class="form-group">
-                    <label for="phone">Phone Number *</label>
-                    <input type="tel" id="phone" name="phone" required>
-                    <div class="form-error" id="phoneError"></div>
-                </div>
-
-                <div class="form-group">
-                    <label for="interest">Area of Interest *</label>
-                    <select id="interest" name="interest" required>
-                        <option value="">Select an option</option>
-                        <option value="frontend">Frontend Development</option>
-                        <option value="uiux">UI/UX Design</option>
-                        <option value="product">Product Management</option>
-                        <option value="other"> Data  Analysis</option>
-                    </select>
-                    <div class="form-error" id="interestError"></div>
-                </div>
-
-                <div class="form-group">
-                    <label for="experience">Experience Level *</label>
-                    <select id="experience" name="experience" required>
-                        <option value="">Select an option</option>
-                        <option value="beginner">Beginner (No experience)</option>
-                        <option value="intermediate">Intermediate </option>
-                        <option value="advanced">Advanced </option>
-                    </select>
-                    <div class="form-error" id="experienceError"></div>
-                </div>
-
-                <div class="form-group">
-                    <label for="message">Tell us about yourself (Optional)</label>
-                    <textarea id="message" name="message" placeholder="Share your goals and what you're looking to achieve..."></textarea>
-                </div>
-
-                <button type="submit" class="form-submit" id="submitBtn">Submit Application</button>
-            </form>
-        </div>
+<!-- ══ FAQ (shared: assets/css/base.css, assets/js/main.js) ══ -->
+<section class="yt-faq" id="faq">
+  <div class="yt-faq__header fade-in-up">
+    <p class="yt-eyebrow">GOT QUESTIONS? WE HAVE ANSWERS.</p>
+    <h2>Everything you need to know about getting started</h2>
+  </div>
+  <div class="yt-faq__list">
+    <div class="yt-faq__item fade-in-up stagger-1">
+      <button class="yt-faq__q" type="button" aria-expanded="false">Who can join You-Tech Africa? <span class="yt-faq__icon" aria-hidden="true">⌄</span></button>
+      <div class="yt-faq__a">You-Tech Africa is open to young Africans between the ages of 16 and 25 who are passionate about learning tech skills, growing their careers, and gaining real-world experience.</div>
     </div>
+    <div class="yt-faq__item fade-in-up stagger-2">
+      <button class="yt-faq__q" type="button" aria-expanded="false">Do I need prior experience in tech to apply? <span class="yt-faq__icon" aria-hidden="true">⌄</span></button>
+      <div class="yt-faq__a">No, prior experience is not required. Our programs are beginner-friendly and designed to guide learners from the fundamentals to practical application.</div>
+    </div>
+    <div class="yt-faq__item fade-in-up stagger-3">
+      <button class="yt-faq__q" type="button" aria-expanded="false">What kind of skills can I learn? <span class="yt-faq__icon" aria-hidden="true">⌄</span></button>
+      <div class="yt-faq__a">We offer training in Product Design, Frontend Development, Data Analysis, Product Management and other in-demand tech skills focused on preparing learners for the digital economy.</div>
+    </div>
+    <div class="yt-faq__item fade-in-up stagger-4">
+      <button class="yt-faq__q" type="button" aria-expanded="false">Is there mentorship available? <span class="yt-faq__icon" aria-hidden="true">⌄</span></button>
+      <div class="yt-faq__a">Yes. We provide mentorship, coaching, and internship opportunities where learners work on real-world projects and receive guidance from experienced professionals.</div>
+    </div>
+    <div class="yt-faq__item fade-in-up stagger-1">
+      <button class="yt-faq__q" type="button" aria-expanded="false">Are the programs free or paid? <span class="yt-faq__icon" aria-hidden="true">⌄</span></button>
+      <div class="yt-faq__a">Our programs are scholarship-based and completely free. However, we require a small commitment fee to encourage accountability and active participation from learners throughout the programme. Full details are usually shared during each cohort application process.</div>
+    </div>
+    <div class="yt-faq__item fade-in-up stagger-2">
+      <button class="yt-faq__q" type="button" aria-expanded="false">How do I join You-Tech Africa? <span class="yt-faq__icon" aria-hidden="true">⌄</span></button>
+      <div class="yt-faq__a">You can join by applying through our website when applications for a new cohort are open. Follow our social media platforms and community channels for updates and announcements.</div>
+    </div>
+  </div>
+</section>
 
+<!-- ══ CALL TO ACTION (shared: assets/css/base.css) ══ -->
+<section class="yt-cta">
+  <div class="yt-cta__box fade-in-up">
+    <p class="yt-eyebrow">START YOUR JOURNEY WITH US TODAY</p>
+    <h2>At You-Tech Africa, you're not learning alone</h2>
+    <p>Join a growing community of young Africans building skills, gaining experience, and creating opportunities in the digital world.</p>
+    <div class="yt-cta__btns">
+      <button class="yt-btn yt-btn--primary" type="button" data-apply>Apply Now →</button>
+      <a class="yt-btn yt-btn--outline" href="https://chat.whatsapp.com/IFiL8mY2Zr12xbhJTv595r?mode=gi_t" target="_blank" rel="noopener">Join Our WhatsApp Community</a>
+    </div>
+  </div>
+</section>
 
-    
     </main>
 
-    <!-- FOOTER -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-about">
-                    <a href="/" class="utech-logo footer-logo" aria-label="You-Tech Africa home">
-                        <img src="/assets/images/logos/logo-youtech.webp" class="brand-logo" alt="You-Tech Africa" loading="lazy" decoding="async" width="400" height="214">
-                    </a>
-                    <p>Gain real-world tech skills, hands-on experience, and mentorship to launch your tech career.</p>
-                </div>
+<!-- ══ FOOTER (shared: assets/css/base.css) ══ -->
+<footer class="yt-footer">
+  <div class="yt-footer__grid">
+    <div class="yt-footer__brand">
+      <a href="/" title="You-Tech Africa home">
+        <img src="/assets/images/logos/logo-youtech.webp" class="brand-logo" alt="You-Tech Africa" loading="lazy" decoding="async" width="400" height="214">
+      </a>
+      <p>Gain real-world skills, hands-on experience, and mentorship to launch your career in product design, frontend development, and beyond.</p>
+    </div>
+    <div class="yt-footer__col">
+      <h3>Navigation</h3>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/about/">About Us</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/projects/">Projects</a></li>
+        <li><a href="/contact/">Contact Us</a></li>
+      </ul>
+    </div>
+    <div class="yt-footer__col">
+      <h3>Contact Info</h3>
+      <ul>
+        <li>📞 <a href="tel:+2348035174814">+234 803 517 4814</a></li>
+        <li>✉️ <a href="mailto:youtechafricacontact@gmail.com">youtechafricacontact@gmail.com</a></li>
+        <li>💬 <a href="https://wa.me/2348035174814?text=Hello%20You-Tech%20Africa%2C%20I%20would%20like%20to%20ask%20about%20your%20programmes." target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+      </ul>
+      <div class="yt-footer__social">
+        <a href="https://www.linkedin.com/company/youtech-africa/" title="LinkedIn" aria-label="LinkedIn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://www.facebook.com/youtech.africa/" title="Facebook" aria-label="Facebook" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg></a>
+        <a href="https://twitter.com/youtech_africa/" title="X" aria-label="X (Twitter)" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+        <a href="https://www.instagram.com/youtech_africa/" title="Instagram" aria-label="Instagram" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="https://chat.whatsapp.com/IFiL8mY2Zr12xbhJTv595r?mode=gi_t" title="WhatsApp community" aria-label="WhatsApp community" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="yt-footer__bottom">
+    © 2026 You-Tech Africa. All rights reserved.
+  </div>
+</footer>
 
-                <div class="footer-col">
-                    <h3>NAVIGATION</h3>
-                    <ul class="footer-links">
-                        <li><a href="/">How It Works</a></li>
-                        <li><a href="/about/">About Us</a></li>
-                        <li><a href="/services/">Services</a></li>
-                        <li><a href="/contact/">Contact Us</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-col">
-                    <h3>CONTACT INFO</h3>
-                    <ul class="footer-contact">
-                        <li>
-                            <i class="fa-solid fa-phone" style="color: var(--primary);"></i>
-                            <span><a href="tel:+2348035174814">+234 803 517 4814</a></span>
-                        </li>
-                        <li>
-                            <i class="fa-solid fa-envelope" style="color: var(--primary);"></i>
-                            <span><a href="mailto:youtechafricacontact@gmail.com">youtechafricacontact@gmail.com</a></span>
-                        </li>
-                        <li>
-                            <i class="fa-brands fa-whatsapp" style="color: var(--primary);" aria-hidden="true"></i>
-                            <span><a href="https://wa.me/2348035174814?text=Hello%20You-Tech%20Africa%2C%20I%20would%20like%20to%20ask%20about%20your%20programmes." target="_blank" rel="noopener">Chat on WhatsApp</a></span>
-                        </li>
-                    </ul>
-
-                    <div class="footer-socials">
-                        <a href="https://www.linkedin.com/company/youtech-africa/" class="social-circle" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
-                        <a href="https://www.facebook.com/youtech.africa/" class="social-circle" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
-                        <a href="https://twitter.com/youtech_africa/" class="social-circle" aria-label="Twitter"><i class="fa-brands fa-x-twitter"></i></a>
-                        <a href="https://www.instagram.com/youtech_africa/" class="social-circle" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://chat.whatsapp.com/IFiL8mY2Zr12xbhJTv595r?mode=gi_t" class="social-circle" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-                    </div>
-                </div>
-
-            </div>
-
-            <div class="footer-bottom">
-                <p>© Copyright You-Tech Africa, 2026.</p>
-            </div>
-        </div>
-    </footer>
+<!-- ══ APPLICATION MODAL (shared: assets/css/base.css, assets/js/main.js; posts to Formspree) ══ -->
+<div class="yt-modal" id="applicationModal" role="dialog" aria-modal="true" aria-labelledby="applicationModalTitle" aria-hidden="true">
+  <div class="yt-modal__content">
+    <button class="yt-modal__close" type="button" data-apply-close aria-label="Close application form">✕</button>
+    <div class="yt-modal__header">
+      <h2 id="applicationModalTitle">Join You-Tech Africa</h2>
+    </div>
+    <div class="yt-modal__desc">
+      <p>Take the first step towards your tech career. Fill out this form and our team will review your application and reach out with next steps. Welcome to the community!</p>
+    </div>
+    <form id="applicationForm">
+      <div class="yt-field">
+        <label for="apply-fullName">Full Name *</label>
+        <input type="text" id="apply-fullName" name="fullName" required>
+      </div>
+      <div class="yt-field">
+        <label for="apply-email">Email Address *</label>
+        <input type="email" id="apply-email" name="email" required>
+      </div>
+      <div class="yt-field">
+        <label for="apply-phone">Phone Number *</label>
+        <input type="tel" id="apply-phone" name="phone" required>
+      </div>
+      <div class="yt-field">
+        <label for="apply-country">Country *</label>
+        <input type="text" id="apply-country" name="country" required>
+      </div>
+      <div class="yt-field">
+        <label for="apply-program">Program Interest *</label>
+        <select id="apply-program" name="program" required>
+          <option value="">Select a program</option>
+          <option value="Product Design">Product Design</option>
+          <option value="Frontend Development">Frontend Development</option>
+          <option value="Data Analysis">Data Analysis</option>
+          <option value="Product Management">Product Management</option>
+          <option value="Not Sure Yet">Not Sure Yet</option>
+        </select>
+      </div>
+      <div class="yt-field">
+        <label for="apply-experience">Experience Level *</label>
+        <select id="apply-experience" name="experience" required>
+          <option value="">Select your level</option>
+          <option value="Beginner">Beginner (No experience)</option>
+          <option value="Intermediate">Intermediate</option>
+          <option value="Advanced">Advanced</option>
+        </select>
+      </div>
+      <div class="yt-field">
+        <label for="apply-message">Tell us about yourself</label>
+        <textarea id="apply-message" name="message" placeholder="What's your story? Why do you want to join You-Tech Africa?"></textarea>
+      </div>
+      <button type="submit" class="yt-modal__submit">Submit Application</button>
+    </form>
+  </div>
+</div>
 
     <!-- INTERACTION SCRIPTS -->
     <script src="/assets/js/main.js" defer></script>

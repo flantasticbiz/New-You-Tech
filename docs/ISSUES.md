@@ -10,7 +10,9 @@ How to use this file:
   entry.
 - Each entry has an ID, a severity (High, Medium, Low), where it is, what is
   wrong, and a suggested fix.
-- Line numbers were correct on 2026-12-23 and may drift as files change.
+- Line numbers were correct on 2026-12-23 and may drift as files change. The
+  de-duplication on 2026-12-24 moved the nav, footer, loader, FAQ, CTA and
+  modal into shared blocks, so line numbers inside those parts no longer apply.
 
 ## Bugs (something is broken)
 
@@ -34,27 +36,13 @@ How to use this file:
 
 ### Accessibility
 
-- [ ] **I-01 · High · FAQ triggers on Home and Services are not keyboard reachable.**
-  Where: `site/pages/home/index.html` lines 561 to 581; `site/pages/services/index.html` lines 464 to 524.
-  The question rows are `<div>` elements with click handlers, so keyboard and
-  screen-reader users cannot open them, and there is no `aria-expanded`.
-  About, Projects and Contact use `<button>` correctly.
-  Fix: change the triggers to `<button type="button" aria-expanded="false">`.
-
 - [ ] **I-02 · High · Service cards on Home are clickable divs.**
   Where: `site/pages/home/index.html` lines 253 to 271.
-  Each card has an `onclick` and `cursor: pointer` but is a `<div>`, so it
-  cannot be focused or activated from the keyboard.
+  Each card opens the application form on click (now through a `data-apply`
+  attribute) but is a `<div>`, so it cannot be focused or activated from the
+  keyboard.
   Fix: put the click on a real button or link inside the card, or give the
   card `role="button"` and `tabindex="0"` with a key handler.
-
-- [ ] **I-03 · Medium · Application modals lack dialog semantics and focus handling.**
-  Where: `site/pages/home/index.html` line 642; `site/pages/services/index.html` line 622; `site/pages/projects/index.html` line 553.
-  Of the four application modals, only the one on About has `role="dialog"`
-  and `aria-modal`. No page moves focus into the modal on open, keeps it
-  there, or returns it to the trigger on close.
-  Fix: add the role and `aria-modal`, focus the first field on open, return
-  focus to the trigger on close.
 
 ### Markup and content
 
@@ -86,55 +74,13 @@ How to use this file:
 
 ### Consistency and maintainability
 
-- [ ] **I-12 · High · The code is long because every page repeats the same parts under its own names.**
-  Sizes today: each page is 500 to 800 lines of HTML, 1,000 to 1,800 lines of
-  CSS and 110 to 290 lines of JS, about 11,500 lines in all for a five-page
-  site. Most of it is repetition. Each page stylesheet restyles the navbar,
-  footer, hero, preloader, modal and FAQ with its own class names, and each
-  page script rewrites the mobile menu, scroll state, modal and form submit.
-  Each HTML file carries its own copy of the nav, footer with inline SVG
-  icons, application modal and a 54-line FAQ schema block. A change to the
-  header must be made five times, five ways.
-  Limits: the CSS and JS repetition can be removed in plain files. The HTML
-  repetition cannot be removed without either a small build step (templates)
-  or injecting the nav and footer with JavaScript, and the contributing rules
-  forbid a build step. That part is a team decision. The same widget has a different id or class on every
-  page:
-
-  | Page | Mobile menu | Apply trigger | Modal id | FAQ selectors | Success UI |
-  | --- | --- | --- | --- | --- | --- |
-  | Home | `navLinks`, inline `onclick` | `onclick="openApplicationForm()"` | `applicationModal` | `.faq-item`, `.faq-q` | shared dialog |
-  | About | `mobileMenu` | any `.btn-primary` whose text says Apply Now | `appModalOverlay` | `.faq-item`, `.faq-question` | shared dialog |
-  | Services | `mobile-menu` plus overlay | `.trigger-apply` | `application-modal` | `.faq-item`, `.faq-question` | panel inside the modal |
-  | Projects | `nav-links`, Font Awesome icons | `.open-application-form` | `applicationModal` | `.faq-row`, `.faq-trigger` | shared dialog |
-  | Contact | `header__mobile-nav` | none | `successModal` only | `.accordion__item` | own modal in the HTML |
-
-  Fix: use one shared markup structure for nav, footer, loader and modal,
-  style it in `site/assets/css/base.css`, and drive it from `site/assets/js/main.js`.
-
-- [ ] **I-13 · Medium · The five forms send different field names to the same Formspree inbox.**
-  Home: fullName, email, phone, country, program, experience, message.
-  About: fullName, emailAddr, phoneNum, courseTrack, programDelivery, appDescription.
-  Services: name, email, phone, experience_level, program_track, message.
-  Projects: firstName, lastName, email, phone, interest, experience, message, timestamp.
-  Contact: fullName, email, subject, message.
-  Submissions land in Formspree with mismatched columns, so exports are hard
-  to read.
-  Fix: agree one field set and use it on every page.
-
 - [ ] **I-14 · Medium · Artificial loading screens on every visit.**
-  Where: `site/pages/home/home.js` line 56; `site/pages/about/about.js` line 8; `site/pages/services/services.js` line 12;
-  `site/pages/projects/projects.js` line 14; `site/pages/contact/contact.js` line 12.
-  Each page hides its content behind a loader for 600 ms to 1500 ms after the
-  page has already finished loading.
+  Where: `site/assets/js/main.js`, `initChrome`, the loader block (since the
+  de-duplication there is one loader for all pages; it waits 600 ms after load).
+  Each page hides its content behind a loader for 600 ms after the page has
+  already finished loading.
   Fix: remove the delay, or show the loader only until the fonts and hero
   image are ready.
-
-- [ ] **I-15 · Low · About page finds its Apply buttons by their text.**
-  Where: `site/pages/about/about.js` lines 49 to 53.
-  Any `.btn-primary` whose text contains "Apply Now" opens the modal. Renaming
-  a button silently breaks it.
-  Fix: use a trigger class, as the other pages do.
 
 - [ ] **I-16 · Low · Stat suffix is guessed from the number.**
   Where: `site/pages/home/home.js` line 106; `site/pages/services/services.js` line 134.
@@ -280,3 +226,64 @@ Move items here when they are done, with the commit hash.
   `aria-expanded` is set to "false" twice.
   Fixed 2026-12-23 on branch fix/site-issues, commit "Fix seven isolated bugs".
 
+- [x] **I-12 · High · The code is long because every page repeats the same parts under its own names.**
+  Sizes today: each page is 500 to 800 lines of HTML, 1,000 to 1,800 lines of
+  CSS and 110 to 290 lines of JS, about 11,500 lines in all for a five-page
+  site. Most of it is repetition. Each page stylesheet restyles the navbar,
+  footer, hero, preloader, modal and FAQ with its own class names, and each
+  page script rewrites the mobile menu, scroll state, modal and form submit.
+  Each HTML file carries its own copy of the nav, footer with inline SVG
+  icons, application modal and a 54-line FAQ schema block. A change to the
+  header must be made five times, five ways.
+  Limits: the CSS and JS repetition can be removed in plain files. The HTML
+  repetition cannot be removed without either a small build step (templates)
+  or injecting the nav and footer with JavaScript, and the contributing rules
+  forbid a build step. That part is a team decision. The same widget has a different id or class on every
+  page:
+
+  | Page | Mobile menu | Apply trigger | Modal id | FAQ selectors | Success UI |
+  | --- | --- | --- | --- | --- | --- |
+  | Home | `navLinks`, inline `onclick` | `onclick="openApplicationForm()"` | `applicationModal` | `.faq-item`, `.faq-q` | shared dialog |
+  | About | `mobileMenu` | any `.btn-primary` whose text says Apply Now | `appModalOverlay` | `.faq-item`, `.faq-question` | shared dialog |
+  | Services | `mobile-menu` plus overlay | `.trigger-apply` | `application-modal` | `.faq-item`, `.faq-question` | panel inside the modal |
+  | Projects | `nav-links`, Font Awesome icons | `.open-application-form` | `applicationModal` | `.faq-row`, `.faq-trigger` | shared dialog |
+  | Contact | `header__mobile-nav` | none | `successModal` only | `.accordion__item` | own modal in the HTML |
+
+  Fix: use one shared markup structure for nav, footer, loader and modal,
+  style it in `site/assets/css/base.css`, and drive it from `site/assets/js/main.js`.
+  The nav, loader, FAQ, CTA banner, application modal and footer now have one markup, one stylesheet block (`site/assets/css/base.css`, classes `yt-*`) and one script (`site/assets/js/main.js`, `initChrome`). Each page keeps a copy of that markup (no build step), so a change to it is still made in five files, but they are now identical copies. The site went from 11,298 to about 7,150 lines. Page stylesheets lost every rule that styled those parts under their own names. Fixed 2026-12-24 on branch fix/site-issues, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".
+
+- [x] **I-01 · High · FAQ triggers on Home and Services are not keyboard reachable.**
+  Where: `site/pages/home/index.html` lines 561 to 581; `site/pages/services/index.html` lines 464 to 524.
+  The question rows are `<div>` elements with click handlers, so keyboard and
+  screen-reader users cannot open them, and there is no `aria-expanded`.
+  About, Projects and Contact use `<button>` correctly.
+  Fix: change the triggers to `<button type="button" aria-expanded="false">`.
+  All five FAQs now use the shared `<button class="yt-faq__q" aria-expanded>` trigger. Fixed 2026-12-24 on branch fix/site-issues, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".
+
+- [x] **I-03 · Medium · Application modals lack dialog semantics and focus handling.**
+  Where: `site/pages/home/index.html` line 642; `site/pages/services/index.html` line 622; `site/pages/projects/index.html` line 553.
+  Of the four application modals, only the one on About has `role="dialog"`
+  and `aria-modal`. No page moves focus into the modal on open, keeps it
+  there, or returns it to the trigger on close.
+  Fix: add the role and `aria-modal`, focus the first field on open, return
+  focus to the trigger on close.
+  The shared modal has `role="dialog"`, `aria-modal`, `aria-labelledby` and `aria-hidden`, and the first field is focused on open. Focus is not yet returned to the trigger on close. Fixed 2026-12-24 on branch fix/site-issues, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".
+
+- [x] **I-13 · Medium · The five forms send different field names to the same Formspree inbox.**
+  Home: fullName, email, phone, country, program, experience, message.
+  About: fullName, emailAddr, phoneNum, courseTrack, programDelivery, appDescription.
+  Services: name, email, phone, experience_level, program_track, message.
+  Projects: firstName, lastName, email, phone, interest, experience, message, timestamp.
+  Contact: fullName, email, subject, message.
+  Submissions land in Formspree with mismatched columns, so exports are hard
+  to read.
+  Fix: agree one field set and use it on every page.
+  The four application forms are now one shared form posting fullName, email, phone, country, program, experience, message from every page. The contact page form (fullName, email, subject, message) stays separate because it is a different form. Fixed 2026-12-24 on branch fix/site-issues, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".
+
+- [x] **I-15 · Low · About page finds its Apply buttons by their text.**
+  Where: `site/pages/about/about.js` lines 49 to 53.
+  Any `.btn-primary` whose text contains "Apply Now" opens the modal. Renaming
+  a button silently breaks it.
+  Fix: use a trigger class, as the other pages do.
+  Every Apply trigger now carries a `data-apply` attribute (optionally with a programme name) that the shared script listens for. Fixed 2026-12-24 on branch fix/site-issues, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".

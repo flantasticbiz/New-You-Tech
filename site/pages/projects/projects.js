@@ -1,18 +1,6 @@
-/* You-Tech Africa — projects page script (depends on js/main.js) */
+/* You-Tech Africa — projects page script (depends on assets/js/main.js, which runs the shared nav, loader, FAQ and application modal) */
 (function () {
   'use strict';
-
-  /* ── Preloader ────────────────────────────────────────── */
-  window.addEventListener('load', function () {
-    var preloader = document.getElementById('preloader');
-    if (!preloader) return;
-    setTimeout(function () {
-      preloader.classList.add('fade-out');
-      setTimeout(function () {
-        preloader.remove();
-      }, 500);
-    }, 1200);
-  });
 
   /* ── Scroll-triggered fade-up animation ───────────────── */
   document.querySelectorAll('.fade-up').forEach(function (el) {
@@ -29,41 +17,6 @@
       el.style.opacity = '1';
       el.style.transform = 'translateY(0)';
     }
-  });
-
-  /* ── Sticky navbar ────────────────────────────────────── */
-  var navbar = document.getElementById('navbar');
-  window.addEventListener('scroll', function () {
-    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 40);
-  }, { passive: true });
-
-  /* ── Mobile menu ──────────────────────────────────────── */
-  var menuToggle = document.getElementById('menu-toggle');
-  var navLinksEl = document.getElementById('nav-links');
-  var menuIcon = document.getElementById('menu-icon');
-
-  if (menuToggle && navLinksEl && menuIcon) {
-    menuToggle.addEventListener('click', function () {
-      var open = navLinksEl.classList.toggle('active');
-      menuToggle.setAttribute('aria-expanded', String(open));
-      menuIcon.className = open ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
-    });
-    document.querySelectorAll('.nav-link, .nav-cta-mobile').forEach(function (item) {
-      item.addEventListener('click', function () {
-        navLinksEl.classList.remove('active');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        menuIcon.className = 'fa-solid fa-bars';
-      });
-    });
-  }
-
-  /* ── FAQ accordion ────────────────────────────────────── */
-  YT.initFaq({
-    items: '.faq-row',
-    trigger: '.faq-trigger',
-    panel: '.faq-content',
-    openClass: 'active',
-    maxHeight: true
   });
 
   /* ── Impact statistics counters ───────────────────────── */
@@ -183,105 +136,4 @@
 
   initCarousel({ track: 'projects-track', viewport: 'projects-viewport', dots: 'projects-carousel-dots', interval: 3000 });
   initCarousel({ track: 'carousel-track', viewport: 'carousel-viewport', dots: 'carousel-dots', interval: 3000 });
-
-  /* ── Application modal ────────────────────────────────── */
-  var modal = document.getElementById('applicationModal');
-  var applicationForm = document.getElementById('applicationForm');
-  var submitBtn = document.getElementById('submitBtn');
-  var submitLabel = submitBtn ? submitBtn.textContent : 'Submit Application';
-
-  function closeModal() {
-    if (!modal) return;
-    modal.classList.remove('active');
-    modal.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-    if (applicationForm) applicationForm.reset();
-    document.querySelectorAll('.form-error').forEach(function (error) { error.textContent = ''; });
-    if (submitBtn) {
-      submitBtn.classList.remove('success');
-      submitBtn.disabled = false;
-      submitBtn.innerHTML = submitLabel;
-    }
-  }
-
-  if (modal) {
-    document.querySelectorAll('.open-application-form').forEach(function (button) {
-      button.addEventListener('click', function (event) {
-        event.preventDefault();
-        modal.classList.add('active');
-        modal.setAttribute('aria-hidden', 'false');
-        document.body.style.overflow = 'hidden';
-      });
-    });
-    document.querySelectorAll('.close-application-form').forEach(function (button) {
-      button.addEventListener('click', closeModal);
-    });
-    modal.addEventListener('click', function (event) {
-      if (event.target === modal) closeModal();
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && modal.classList.contains('active')) closeModal();
-    });
-  }
-
-  /* ── Application form: validate, send, show result ────── */
-  function setError(fieldId, message) {
-    var el = document.getElementById(fieldId + 'Error');
-    if (el) el.textContent = message || '';
-  }
-
-  if (applicationForm) {
-    applicationForm.addEventListener('submit', function (event) {
-      event.preventDefault();
-
-      var values = {
-        firstName: document.getElementById('firstName').value.trim(),
-        lastName: document.getElementById('lastName').value.trim(),
-        email: document.getElementById('email').value.trim(),
-        phone: document.getElementById('phone').value.trim(),
-        interest: document.getElementById('interest').value,
-        experience: document.getElementById('experience').value,
-        message: document.getElementById('message').value.trim()
-      };
-
-      ['firstName', 'lastName', 'email', 'phone', 'interest', 'experience'].forEach(function (id) {
-        setError(id, '');
-      });
-
-      var isValid = true;
-      if (!values.firstName) { setError('firstName', 'First name is required'); isValid = false; }
-      if (!values.lastName) { setError('lastName', 'Last name is required'); isValid = false; }
-      if (!values.email) { setError('email', 'Email is required'); isValid = false; }
-      else if (!YT.isEmail(values.email)) { setError('email', 'Please enter a valid email address'); isValid = false; }
-      if (!values.phone) { setError('phone', 'Phone number is required'); isValid = false; }
-      else if (!YT.isPhone(values.phone)) { setError('phone', 'Please enter a valid phone number'); isValid = false; }
-      if (!values.interest) { setError('interest', 'Please select an area of interest'); isValid = false; }
-      if (!values.experience) { setError('experience', 'Please select your experience level'); isValid = false; }
-
-      if (!isValid) return;
-      if (submitBtn && submitBtn.disabled) return;
-
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.style.opacity = '0.8';
-        submitBtn.innerHTML = 'Submitting...';
-      }
-
-      var payload = Object.assign({}, values, { timestamp: new Date().toISOString() });
-
-      YT.postForm(payload).then(function () {
-        var firstName = values.firstName;
-        closeModal();
-        YT.showSuccessDialog(firstName);
-      }).catch(function (error) {
-        YT.notify(error.message || 'There was an issue sending your application. Please check your details and try again.', 'error', 6000);
-      }).then(function () {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.style.opacity = '1';
-          submitBtn.innerHTML = submitLabel;
-        }
-      });
-    });
-  }
 })();

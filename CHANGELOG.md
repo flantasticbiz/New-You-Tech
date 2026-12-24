@@ -16,6 +16,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- One shared navigation bar, page loader, FAQ, call-to-action banner,
+  application modal and footer for all five pages. Their markup is the same
+  on every page, their styles live in `site/assets/css/base.css` (classes
+  prefixed `yt-`) and their behaviour in `site/assets/js/main.js`. Page
+  stylesheets and scripts lost their own copies. The site went from about
+  11,300 to about 7,150 lines with no visible change on the home page; the
+  other four pages now show the home page's header, footer, FAQ, banner and
+  form. Every Apply button opens the same form, which sends the same fields
+  from every page. The footer navigation gained the missing Projects link.
 - One folder per page inside `site/pages/` (`home/`, `about/`, `services/`,
   `projects/`, `contact/`), each with its `index.html`, stylesheet and script,
   served at clean URLs through rewrite rules in `site/_redirects`. Added

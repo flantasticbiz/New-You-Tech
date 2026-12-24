@@ -9,6 +9,9 @@
      revealOnScroll(options)   add a class when elements scroll into view
      animateCount(el, to, suffix, ms)
      initRipple(selector)      click ripple on buttons
+    openApplicationForm(program) / closeApplicationForm()
+   It also runs the shared page chrome (loader, nav, FAQ,
+   application modal) found on every page.
    ═══════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -221,6 +224,138 @@
     });
   }
 
+  /* ── Shared page chrome ──────────────────────────────── */
+  /* Loader, navigation, application modal, FAQ and button
+     ripple. The markup is the same on every page, so this
+     runs once here instead of once per page script. */
+  var PROGRAM_MAP = {
+    'Product Design': 'Product Design',
+    'Frontend Development': 'Frontend Development',
+    'Data Analysis': 'Data Analysis',
+    'Product Management': 'Product Management',
+    'Student': 'Not Sure Yet',
+    'Mentor': 'Not Sure Yet',
+    'Partner': 'Not Sure Yet'
+  };
+
+  function openApplicationForm(program) {
+    var modal = document.getElementById('applicationModal');
+    if (!modal) return;
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    var select = document.getElementById('apply-program');
+    if (select && program) select.value = PROGRAM_MAP[program] || program;
+    var first = modal.querySelector('input, select, textarea');
+    if (first) first.focus();
+  }
+
+  function closeApplicationForm() {
+    var modal = document.getElementById('applicationModal');
+    if (!modal) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  }
+
+  function initChrome() {
+    /* Loader: fades out shortly after the page has loaded */
+    var loader = document.querySelector('.yt-loader');
+    if (loader) {
+      var hideLoader = function () {
+        setTimeout(function () { loader.classList.add('is-hidden'); }, 600);
+      };
+      if (document.readyState === 'complete') hideLoader();
+      else window.addEventListener('load', hideLoader);
+    }
+
+    /* Navigation: mobile menu and glass effect on scroll */
+    var nav = document.querySelector('.yt-nav');
+    var links = document.getElementById('navLinks');
+    var toggle = document.getElementById('navToggle');
+    if (nav && links && toggle) {
+      var setMenu = function (open) {
+        links.classList.toggle('is-open', open);
+        toggle.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      };
+      toggle.addEventListener('click', function () {
+        setMenu(!links.classList.contains('is-open'));
+      });
+      links.addEventListener('click', function (event) {
+        if (event.target.closest('a, button')) setMenu(false);
+      });
+      window.addEventListener('scroll', function () {
+        nav.classList.toggle('is-scrolled', window.scrollY > 50);
+      }, { passive: true });
+    }
+
+    /* Application modal: any element with data-apply opens it */
+    var modal = document.getElementById('applicationModal');
+    if (modal) {
+      document.addEventListener('click', function (event) {
+        var trigger = event.target.closest('[data-apply]');
+        if (trigger) {
+          event.preventDefault();
+          openApplicationForm(trigger.getAttribute('data-apply'));
+          return;
+        }
+        if (event.target.closest('[data-apply-close]') || event.target === modal) {
+          closeApplicationForm();
+        }
+      });
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && modal.classList.contains('is-open')) closeApplicationForm();
+      });
+
+      var form = document.getElementById('applicationForm');
+      var submitBtn = form ? form.querySelector('button[type="submit"]') : null;
+      var submitLabel = submitBtn ? submitBtn.textContent : 'Submit Application';
+      if (form) {
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          if (submitBtn && submitBtn.disabled) return;
+
+          var data = {};
+          new FormData(form).forEach(function (value, key) {
+            data[key] = typeof value === 'string' ? value.trim() : value;
+          });
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Submitting...';
+          }
+
+          postForm(data).then(function () {
+            closeApplicationForm();
+            form.reset();
+            showSuccessDialog(data.fullName);
+          }).catch(function (error) {
+            notify(error.message || 'There was an error sending your application. Please try again.', 'error', 6000);
+          }).then(function () {
+            if (submitBtn) {
+              submitBtn.disabled = false;
+              submitBtn.textContent = submitLabel;
+            }
+          });
+        });
+      }
+    }
+
+    /* FAQ accordion */
+    initFaq({ items: '.yt-faq__item', trigger: '.yt-faq__q', openClass: 'is-open' });
+
+    /* Button ripple */
+    initRipple('.yt-btn');
+  }
+
+  initChrome();
+
   window.YT = {
     FORM_ENDPOINT: FORM_ENDPOINT,
     WHATSAPP_URL: WHATSAPP_URL,
@@ -232,6 +367,10 @@
     initFaq: initFaq,
     revealOnScroll: revealOnScroll,
     animateCount: animateCount,
-    initRipple: initRipple
+    initRipple: initRipple,
+    openApplicationForm: openApplicationForm,
+    closeApplicationForm: closeApplicationForm
   };
+  window.openApplicationForm = openApplicationForm;
+  window.closeApplicationForm = closeApplicationForm;
 })();

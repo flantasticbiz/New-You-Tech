@@ -82,9 +82,18 @@ Every page loads `site/assets/css/base.css` and `site/assets/js/main.js` first. 
 
 - The shared design tokens (one palette, one font: **Plus Jakarta Sans**) and
   brand logo styles.
+- The page chrome every page shares: loader, navigation bar, buttons
+  (`.yt-btn`), FAQ, call-to-action banner, application modal and footer. Their
+  CSS classes start with `yt-`, and `main.js` wires them up (`initChrome`).
 - The toast message and the success dialog.
 - The FAQ accordion, scroll reveal, number counters and the ripple effect.
 - One Formspree form helper for all forms.
+
+The markup of those shared parts is copied into each page's `index.html`
+between `<!-- ══ ... (shared ...) ══ -->` comments. It is the same on every
+page, so when you change it, change it in all five pages. Anything that should
+open the application form carries a `data-apply` attribute (optionally the
+programme name, for example `data-apply="Product Design"`).
 
 ## 📁 Project structure
 
@@ -108,8 +117,8 @@ opened as files.
 │   │   ├── projects/       Projects  (/projects/)  index.html  projects.css  projects.js
 │   │   └── contact/        Contact   (/contact/)   index.html  contact.css  contact.js
 │   ├── assets/
-│   │   ├── css/base.css    Shared design tokens, logo, toast, dialog, FAQ
-│   │   ├── js/main.js      Shared helpers and FORM_ENDPOINT
+│   │   ├── css/base.css    Design tokens and the shared nav, footer, loader, FAQ, CTA, modal, buttons
+│   │   ├── js/main.js      Shared helpers, the shared chrome script and FORM_ENDPOINT
 │   │   └── images/
 │   │       ├── logos/      Logo files and the favicon
 │   │       ├── social/     og-cover.jpg, the link preview image

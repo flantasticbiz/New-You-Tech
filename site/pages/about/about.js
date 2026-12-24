@@ -1,133 +1,8 @@
-/* You-Tech Africa — about page script (depends on js/main.js) */
+/* You-Tech Africa — about page script (depends on assets/js/main.js, which runs the shared nav, loader, FAQ and application modal) */
 (function () {
   'use strict';
 
-  /* ── 1. Preloader ─────────────────────────────────────── */
-  window.addEventListener('load', function () {
-    var preloader = document.getElementById('page-loader');
-    if (preloader) setTimeout(function () { preloader.classList.add('fade-out'); }, 1500);
-  });
-
-  /* ── 2. Mobile navigation ─────────────────────────────── */
-  var hamburger = document.getElementById('hamburgerBtn');
-  var mobileMenu = document.getElementById('mobileMenu');
-
-  if (hamburger && mobileMenu) {
-    hamburger.addEventListener('click', function () {
-      var isOpen = hamburger.classList.toggle('is-active');
-      mobileMenu.classList.toggle('is-active', isOpen);
-      hamburger.setAttribute('aria-expanded', String(isOpen));
-    });
-    mobileMenu.querySelectorAll('a, button').forEach(function (item) {
-      item.addEventListener('click', function () {
-        hamburger.classList.remove('is-active');
-        mobileMenu.classList.remove('is-active');
-        hamburger.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  /* ── 3. Application modal ─────────────────────────────── */
-  var overlay = document.getElementById('appModalOverlay');
-  var closeModalBtn = document.getElementById('closeModalBtn');
-  var applicationForm = document.getElementById('applicationForm');
-  var submitBtn = document.getElementById('submitAppBtn');
-
-  function openModal() {
-    if (!overlay) return;
-    overlay.classList.add('is-visible');
-    overlay.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeModal() {
-    if (!overlay) return;
-    overlay.classList.remove('is-visible');
-    overlay.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  document.querySelectorAll('.btn-primary').forEach(function (btn) {
-    if (btn.textContent.indexOf('Apply Now') !== -1) {
-      btn.addEventListener('click', openModal);
-    }
-  });
-  if (overlay) {
-    if (closeModalBtn) closeModalBtn.addEventListener('click', closeModal);
-    overlay.addEventListener('click', function (event) { if (event.target === overlay) closeModal(); });
-    window.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && overlay.classList.contains('is-visible')) closeModal();
-    });
-  }
-
-  /* ── 4. Form validation + submission (Formspree) ──────── */
-  if (applicationForm) {
-    applicationForm.addEventListener('submit', function (event) {
-      event.preventDefault();
-      var isValid = true;
-
-      applicationForm.querySelectorAll('.form-group').forEach(function (group) {
-        var input = group.querySelector('.form-control');
-        if (!input) return;
-        group.classList.remove('error');
-        if (!input.value.trim() || (input.type === 'email' && !YT.isEmail(input.value))) {
-          isValid = false;
-          group.classList.add('error');
-        }
-      });
-
-      if (!isValid) {
-        YT.notify('Please fill out all fields correctly.', 'error');
-        return;
-      }
-
-      var originalLabel = submitBtn ? submitBtn.textContent : '';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.textContent = 'Submitting...';
-      }
-
-      var formData = new FormData(applicationForm);
-      var fullName = formData.get('fullName');
-
-      YT.postForm({
-        fullName: formData.get('fullName'),
-        emailAddr: formData.get('emailAddr'),
-        phoneNum: formData.get('phoneNum'),
-        courseTrack: formData.get('courseTrack'),
-        programDelivery: formData.get('programDelivery'),
-        appDescription: formData.get('appDescription')
-      }).then(function () {
-        applicationForm.reset();
-        closeModal();
-        YT.showSuccessDialog(fullName);
-      }).catch(function (error) {
-        YT.notify(error.message || 'There was an error submitting your application. Please try again.', 'error', 6000);
-      }).then(function () {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.textContent = originalLabel;
-        }
-      });
-    });
-  }
-
-  /* ── 5. Navbar glass effect ───────────────────────────── */
-  var navbar = document.getElementById('mainNavbar');
-  window.addEventListener('scroll', function () {
-    if (navbar) navbar.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
-
-  /* ── 6. FAQ accordion ─────────────────────────────────── */
-  YT.initFaq({
-    items: '.faq-item',
-    trigger: '.faq-question',
-    panel: '.faq-answer',
-    openClass: 'open',
-    height: true,
-    aria: true
-  });
-
-  /* ── 7 + 8. Counters and staggered scroll reveals ─────── */
+  /* ── Counters and staggered scroll reveals ────────────── */
   YT.revealOnScroll({
     selector: '.reveal',
     threshold: 0.1,
@@ -147,7 +22,7 @@
     }
   });
 
-  /* ── 9. Hero parallax ─────────────────────────────────── */
+  /* ── Hero parallax ────────────────────────────────────── */
   var heroParallax = document.getElementById('heroParallax');
   if (heroParallax) {
     window.addEventListener('scroll', function () {
@@ -155,7 +30,7 @@
     }, { passive: true });
   }
 
-  /* ── 10. Services cursor glow ─────────────────────────── */
+  /* ── Services cursor glow ─────────────────────────────── */
   var srvBlock = document.getElementById('services');
   var srvGlow = document.getElementById('srvGlow');
   if (srvBlock && srvGlow && window.matchMedia('(min-width: 1024px)').matches) {
@@ -168,10 +43,7 @@
     srvBlock.addEventListener('mouseleave', function () { srvGlow.style.opacity = '0'; });
   }
 
-  /* ── 11. Button ripple ────────────────────────────────── */
-  YT.initRipple('.btn-primary, .btn-outline');
-
-  /* ── 12. Testimonial carousel (moves one card at a time) ── */
+  /* ── Testimonial carousel (moves one card at a time) ──── */
   var track = document.getElementById('testimonialTrack');
   var dotsContainer = document.getElementById('testimonialDots');
   var trackWrap = document.querySelector('.testimonials-track-wrap');

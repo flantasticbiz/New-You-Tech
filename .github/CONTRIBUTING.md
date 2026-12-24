@@ -34,6 +34,10 @@ report a problem, suggest an idea, or send a fix.
   serves lives in `site/`; the repository root is for docs and config only.
 - Use the shared files first. Put shared styles in `site/assets/css/base.css` and
   shared logic in `site/assets/js/main.js`.
+- The navigation bar, loader, FAQ, call-to-action banner, application modal and
+  footer are shared. Their markup sits in every `index.html` between
+  `<!-- ══ ... (shared ...) ══ -->` comments and must stay identical on all
+  five pages; their styles (`yt-*` classes) and script live in the shared files.
 - Do not add a new library unless the project already uses it.
 - Keep the HTML valid and the pages accessible. Add `alt` text to every image.
 - Use real You-Tech Africa images. Do not add stock photos or made-up logos.

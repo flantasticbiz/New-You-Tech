@@ -1,7 +1,8 @@
 /* ═══════════════════════════════════════════════════════════
    You-Tech Africa — shared base styles
    Loaded by every page before its page stylesheet.
-   One font family, one palette, shared UI pieces.
+   One font family, one palette, and the page chrome every
+   page shares: loader, nav, buttons, FAQ, CTA, modal, footer.
 ═══════════════════════════════════════════════════════════ */
 
 :root {
@@ -328,4 +329,294 @@ summary:focus-visible,
 @media (max-width: 350px) {
   .quick-contact__label { display: none; }
   .quick-contact__link { padding: 0 9px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   Shared page chrome: loader, navigation, buttons, FAQ,
+   call-to-action banner, application modal, footer.
+   One copy here, used by every page in site/pages/.
+   The markup for each piece is identical on every page.
+═══════════════════════════════════════════════════════════ */
+
+html { scroll-padding-top: var(--nav-height); }
+
+/* Every shared block starts from the same inherited values, whatever the page's body sets */
+.yt-loader, .yt-nav, .yt-faq, .yt-cta, .yt-modal, .yt-footer {
+  font-family: var(--font); font-size: 16px; line-height: 1.6; color: var(--text-dark);
+}
+.yt-nav__brand, .yt-footer__brand a { color: inherit; text-decoration: none; }
+
+/* ── Section eyebrow (small orange label above a heading) ── */
+.yt-eyebrow {
+  font-size: 12px; font-weight: 700; letter-spacing: 1.5px;
+  color: #C2410C; text-transform: uppercase; margin-bottom: 14px;
+}
+
+/* ── Scroll-in animations (reveal classes) ─────────────── */
+.fade-in-up { opacity: 0; transform: translateY(30px); animation: ytFadeInUp 0.6s ease forwards; }
+.slide-in-left { opacity: 0; transform: translateX(-30px); animation: ytSlideInLeft 0.6s ease forwards; }
+.slide-in-right { opacity: 0; transform: translateX(30px); animation: ytSlideInRight 0.6s ease forwards; }
+.scale-in { opacity: 0; transform: scale(0.95); animation: ytScaleInAnim 0.6s ease forwards; }
+@keyframes ytFadeInUp { to { opacity: 1; transform: translateY(0); } }
+@keyframes ytSlideInLeft { to { opacity: 1; transform: translateX(0); } }
+@keyframes ytSlideInRight { to { opacity: 1; transform: translateX(0); } }
+@keyframes ytScaleInAnim { to { opacity: 1; transform: scale(1); } }
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+
+/* ── Buttons ───────────────────────────────────────────── */
+.yt-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  position: relative; overflow: hidden;
+  border: none; cursor: pointer; text-decoration: none;
+  font-family: var(--font); font-weight: 600; line-height: normal;
+  transition: all .2s;
+}
+.yt-btn--primary {
+  background: #C2410C; color: #fff;
+  padding: 12px 26px; border-radius: 7px; font-size: 15px;
+}
+.yt-btn--primary:hover { background: #9A3412; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(224, 77, 20, 0.3); }
+.yt-btn--outline {
+  background: transparent; color: var(--accent);
+  border: 1.5px solid var(--accent);
+  padding: 12px 26px; border-radius: 7px; font-size: 15px;
+}
+.yt-btn--outline:hover { background: #FFF4F0; transform: translateY(-2px); }
+.yt-btn--nav {
+  background: var(--accent); color: #fff;
+  padding: 10px 22px; border-radius: 6px; font-size: 14px;
+}
+.yt-btn--nav:hover { background: #c44010; transform: translateY(-2px); }
+
+/* Click ripple (added by YT.initRipple) */
+.ripple {
+  position: absolute; border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  transform: scale(0); animation: ytRipple 0.6s ease-out;
+  pointer-events: none;
+}
+@keyframes ytRipple { to { transform: scale(4); opacity: 0; } }
+
+/* ── Page loader ───────────────────────────────────────── */
+.yt-loader {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  background: var(--color-primary); display: flex; align-items: center; justify-content: center;
+  z-index: 9999; animation: ytFadeOutUp 0.5s ease 0.6s forwards;
+}
+.yt-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.yt-loader__content { text-align: center; }
+.yt-loader__logo {
+  width: 80px; height: 80px; margin: 0 auto 20px;
+  background: #fff; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  animation: ytScaleIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.yt-loader__text {
+  color: #fff; font-family: var(--font); font-size: 16px; font-weight: 600;
+  margin-top: 20px; letter-spacing: 2px;
+  animation: ytFadeIn 0.8s ease 0.3s forwards; opacity: 0;
+}
+.yt-loader__bar {
+  width: 60px; height: 3px; background: rgba(255,255,255,0.2);
+  border-radius: 2px; margin: 16px auto 0; overflow: hidden;
+}
+.yt-loader__bar::after {
+  content: ''; display: block; height: 100%; width: 0;
+  background: var(--accent); border-radius: 2px;
+  animation: ytSlideRight 1.2s ease 0.4s forwards;
+}
+@keyframes ytFadeOutUp { to { opacity: 0; transform: translateY(-20px); } }
+@keyframes ytScaleIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@keyframes ytFadeIn { to { opacity: 1; } }
+@keyframes ytSlideRight { to { width: 100%; } }
+
+/* ── Navigation bar ────────────────────────────────────── */
+.yt-nav {
+  background: #fff; font-family: var(--font);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 5%; height: var(--nav-height);
+  border-bottom: 1px solid #F0F0F0;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 1px 8px rgba(0,0,0,.05);
+  transition: all 0.3s ease;
+}
+.yt-nav.is-scrolled {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(224, 77, 20, 0.1);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+}
+.yt-nav__links { display: flex; gap: 32px; list-style: none; align-items: center; margin: 0; padding: 0; }
+.yt-nav__links a {
+  text-decoration: none; font-size: 14px; font-weight: 500; color: var(--text-muted);
+  position: relative; transition: color .2s;
+}
+.yt-nav__links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0; width: 0; height: 2px;
+  background: var(--accent); transition: width 0.3s ease;
+}
+.yt-nav__links a:hover, .yt-nav__links a.active { color: var(--accent); }
+.yt-nav__links a:hover::after, .yt-nav__links a.active::after { width: 100%; }
+.yt-nav__mobile-only { display: none; }
+.yt-nav__toggle {
+  display: none; background: none; border: none; padding: 4px; font: inherit;
+  color: var(--text-dark); cursor: pointer; transition: color 0.2s ease;
+}
+.yt-nav__toggle:hover { color: var(--accent); }
+.yt-nav__toggle svg { display: block; }
+.yt-nav__icon--close { display: none; }
+.yt-nav__toggle.is-open .yt-nav__icon--menu { display: none; }
+.yt-nav__toggle.is-open .yt-nav__icon--close { display: block; }
+
+/* ── FAQ ───────────────────────────────────────────────── */
+.yt-faq { background: #fff; font-family: var(--font); padding: 70px 5%; }
+.yt-faq__header { text-align: center; margin-bottom: 44px; }
+.yt-faq__header h2 { font-family: var(--font); font-size: clamp(20px,2.5vw,30px); font-weight: 800; color: var(--text-dark); line-height: 1.6; margin: 0; }
+.yt-faq__list { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
+.yt-faq__item { border: 1px solid #E5E7EB; border-radius: 10px; overflow: hidden; }
+.yt-faq__q {
+  display: flex; justify-content: space-between; align-items: center; width: 100%;
+  padding: 18px 22px; cursor: pointer; background: #fff; border: none; text-align: left;
+  font-family: var(--font); font-size: 15px; font-weight: 500; color: var(--text-dark); line-height: 1.6;
+  transition: all .15s;
+}
+.yt-faq__q:hover { background: #F9F9F9; }
+.yt-faq__icon { font-size: 18px; color: var(--text-muted); transition: transform .4s cubic-bezier(0.34, 1.56, 0.64, 1); }
+.yt-faq__a {
+  padding: 0 22px; max-height: 0; overflow: hidden;
+  transition: max-height 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), padding 0.4s ease;
+  font-size: 14px; color: var(--text-muted); line-height: 1.7;
+}
+.yt-faq__item.is-open .yt-faq__a { max-height: 300px; padding: 0 22px 18px; }
+.yt-faq__item.is-open .yt-faq__icon { transform: rotate(180deg); }
+
+/* ── Call-to-action banner ─────────────────────────────── */
+.yt-cta { background: #fff; font-family: var(--font); padding: 64px 5%; }
+.yt-cta__box {
+  background: linear-gradient(135deg, #FFF4F0 0%, #FFE8DF 100%);
+  border-radius: 20px; padding: 56px 40px; text-align: center;
+  border: 1px solid #FDDDD2; max-width: 680px; margin: 0 auto;
+}
+.yt-cta__box .yt-eyebrow { margin-bottom: 14px; }
+.yt-cta__box h2 { font-family: var(--font); font-size: clamp(22px,3vw,32px); font-weight: 800; color: var(--text-dark); margin: 0 0 14px; line-height: 1.6; }
+.yt-cta__box p { font-size: 15px; color: var(--text-muted); margin-bottom: 28px; max-width: 420px; margin-left: auto; margin-right: auto; line-height: 1.7; }
+.yt-cta__btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+/* ── Application modal ─────────────────────────────────── */
+.yt-modal {
+  display: none; position: fixed; top: 0; left: 0;
+  width: 100%; height: 100%; background: rgba(0,0,0,0.5);
+  z-index: 10000; align-items: center; justify-content: center;
+  font-family: var(--font); animation: ytFadeIn 0.3s ease;
+}
+.yt-modal.is-open { display: flex; }
+.yt-modal__content {
+  background: #fff; border-radius: 16px;
+  padding: 48px 40px; max-width: 500px; width: 90%;
+  max-height: 90vh; overflow-y: auto;
+  animation: ytSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+@keyframes ytSlideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+.yt-modal__close {
+  position: absolute; top: 20px; right: 20px;
+  background: none; border: none; font: inherit; font-size: 24px; line-height: 1;
+  cursor: pointer; color: var(--text-muted); transition: color 0.2s;
+}
+.yt-modal__close:hover { color: var(--text-dark); }
+.yt-modal__header { margin-bottom: 28px; padding-right: 30px; }
+.yt-modal__header h2 { font-family: var(--font); font-size: 28px; font-weight: 800; color: var(--text-dark); margin: 0 0 8px; line-height: 1.6; }
+.yt-modal__desc {
+  font-size: 14px; color: var(--text-muted); line-height: 1.6;
+  margin-bottom: 28px; padding-bottom: 20px; border-bottom: 1px solid #E5E7EB;
+}
+.yt-modal__desc p { margin: 0; }
+.yt-field { margin-bottom: 18px; }
+.yt-field label { display: block; font-size: 13px; font-weight: 600; color: var(--text-dark); margin-bottom: 6px; }
+.yt-field input,
+.yt-field select,
+.yt-field textarea {
+  display: block; width: 100%; height: auto; padding: 10px 12px; margin: 0;
+  border: 1px solid #D1D5DB; border-radius: 6px; background: #fff; color: var(--text-dark);
+  font-family: var(--font); font-size: 14px; line-height: 1.6; box-shadow: none;
+  transition: all 0.2s;
+}
+.yt-field input:focus,
+.yt-field select:focus,
+.yt-field textarea:focus {
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(224, 77, 20, 0.1);
+}
+.yt-field input:invalid:not(:placeholder-shown),
+.yt-field select:invalid:not(:placeholder-shown),
+.yt-field textarea:invalid:not(:placeholder-shown) { border-color: #dc2626; }
+.yt-field textarea { resize: vertical; min-height: 80px; }
+.yt-modal__submit {
+  display: block; width: 100%; background: var(--accent); color: #fff;
+  border: none; padding: 12px 20px; border-radius: 7px;
+  font-size: 15px; font-weight: 600; cursor: pointer; line-height: normal;
+  font-family: var(--font); transition: all 0.2s; margin-top: 8px;
+}
+.yt-modal__submit:hover { background: #c44010; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(224, 77, 20, 0.3); }
+.yt-modal__submit:disabled { opacity: 0.7; cursor: not-allowed; transform: none; }
+
+/* ── Footer ────────────────────────────────────────────── */
+.yt-footer { background: var(--color-primary); font-family: var(--font); padding: 60px 5% 0; }
+.yt-footer__grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; padding-bottom: 48px; }
+.yt-footer__brand p { font-size: 13px; color: #9CA3AF; line-height: 1.7; margin: 14px 0 20px; }
+.yt-footer__social { display: flex; gap: 12px; margin-top: 10px; }
+.yt-footer__social a {
+  width: 40px; height: 40px; border-radius: 8px; background: rgba(224,77,20,0.15);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--accent); text-decoration: none; font-size: 16px; font-weight: 600;
+  transition: all .3s ease; border: 1.5px solid rgba(224,77,20,0.2);
+}
+.yt-footer__social a svg { width: 16px; height: 16px; }
+.yt-footer__social a:hover {
+  background: var(--accent); color: #fff;
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(224, 77, 20, 0.3);
+}
+.yt-footer__col h3 { font-family: var(--font); font-size: 13px; font-weight: 700; color: #fff; letter-spacing: 1px; text-transform: uppercase; margin: 0 0 18px; line-height: 1.6; }
+.yt-footer__col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; margin: 0; padding: 0; }
+.yt-footer__col ul li { font-size: 13px; color: #9CA3AF; display: flex; align-items: center; gap: 8px; }
+.yt-footer__col ul li a { font-size: 13px; color: #9CA3AF; text-decoration: none; transition: color .2s; }
+.yt-footer__col ul li a:hover { color: var(--accent); }
+.yt-footer__bottom {
+  border-top: 1px solid var(--border-dark); padding: 18px 0;
+  text-align: center; font-size: 12px; color: #9CA3AF;
+}
+
+/* ── Responsive ────────────────────────────────────────── */
+@media (max-width: 1024px) {
+  .yt-footer__grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .yt-nav { padding: 0 4%; }
+  .yt-nav__toggle { display: block; }
+  .yt-nav__cta { display: none; }
+  .yt-nav__mobile-only { display: block; width: 100%; }
+  .yt-nav__links {
+    display: none; flex-direction: column;
+    position: absolute; top: var(--nav-height); left: 0; width: 100%;
+    background: #fff; border-bottom: 1px solid #F0F0F0;
+    padding: 24px 5%; gap: 16px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); z-index: 99;
+  }
+  .yt-nav__links.is-open { display: flex; }
+  .yt-nav__links li { width: 100%; text-align: center; }
+  .yt-nav__links li a { display: block; padding: 8px 0; }
+  .yt-nav__links li .yt-btn { width: 100%; padding: 12px 20px; }
+  .yt-footer__grid { grid-template-columns: 1fr 1fr; }
+  .yt-modal__content { padding: 40px 24px; }
+}
+@media (max-width: 480px) {
+  .yt-footer__grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yt-loader { animation: none; opacity: 0; visibility: hidden; }
+  .fade-in-up, .slide-in-left, .slide-in-right, .scale-in { animation: none; opacity: 1; transform: none; }
 }
