@@ -25,13 +25,6 @@ How to use this file:
   Fix: add an "I am applying as" field, or send mentors and partners to the
   contact form with the subject preset.
 
-- [ ] **B-04 · Medium · Services form cannot submit without JavaScript.**
-  Where: `site/pages/services/index.html` lines 643 to 703.
-  The inputs have ids but no `name` attributes, and the form has no `action`.
-  The script builds the payload by id, so it works with JS, but the browser
-  has nothing to submit natively and autofill works worse.
-  Fix: add `name` attributes that match the other forms.
-
 ## Issues (works, but wrong, inconsistent or hard to maintain)
 
 ### Accessibility
@@ -52,22 +45,6 @@ How to use this file:
   says 300 students trained.
   Fix: pick one source of truth and use it in both places.
 
-- [ ] **I-07 · Low · Footer navigation omits Projects on all five pages.**
-  The top nav links to Projects; every footer lists only Home, About, Services
-  and Contact.
-
-- [ ] **I-08 · Low · Invalid `href` on a button.**
-  Where: `site/pages/home/index.html` line 595.
-  The WhatsApp community button is a `<button>` with an `href`. The script
-  handles the click, so it works, but the attribute is invalid HTML.
-  Fix: make it an `<a>` with `target="_blank" rel="noopener"` and drop the
-  JS handler.
-
-- [ ] **I-09 · Low · Leftover attributes from an old form integration.**
-  Where: `site/pages/home/index.html` lines 654 to 692.
-  Thirteen `data-fs-field` and `data-fs-error` attributes and empty error
-  spans remain from an earlier Formspree script. Nothing reads them.
-
 - [ ] **I-10 · Low · Course "Apply Now" links use `href="#"`.**
   Where: `site/pages/home/index.html` lines 298, 311, 324 and 337.
   Harmless with JS, but they are buttons dressed as links.
@@ -79,10 +56,6 @@ How to use this file:
   The counter shows "%" when the target is exactly 80 and "+" otherwise.
   About and Projects read the suffix from a data attribute.
   Fix: use `data-suffix` on all pages.
-
-- [ ] **I-17 · Low · Dead option passed to the FAQ helper.**
-  Where: `site/pages/about/about.js` line 127; `site/pages/contact/contact.js` line 42.
-  `aria: true` is passed, but the helper in `site/assets/js/main.js` has no such option.
 
 - [ ] **I-18 · Low · Hardcoded font family in page stylesheets.**
   Where: `site/pages/contact/contact.css` lines 15 and 108; `site/pages/services/services.css` line 9.
@@ -288,3 +261,35 @@ Move items here when they are done, with the commit hash.
   Fix: remove the delay, or show the loader only until the fonts and hero
   image are ready.
   The loader now hides the moment the page has loaded, with a 2.5 s cap on slow connections and a 3 s CSS fallback if the script does not run. Fixed 2026-12-24 on branch fix/site-issues, commit "Cache static files on Netlify and drop the loader delay".
+
+- [x] **B-04 · Medium · Services form cannot submit without JavaScript.**
+  Where: `site/pages/services/index.html` lines 643 to 703.
+  The inputs have ids but no `name` attributes, and the form has no `action`.
+  The script builds the payload by id, so it works with JS, but the browser
+  has nothing to submit natively and autofill works worse.
+  Fix: add `name` attributes that match the other forms.
+  The services page now uses the shared application form, whose fields all have `name` attributes. Fixed 2026-12-24 by the de-duplication, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".
+
+- [x] **I-07 · Low · Footer navigation omits Projects on all five pages.**
+  The top nav links to Projects; every footer lists only Home, About, Services
+  and Contact.
+  The shared footer lists Home, About Us, Services, Projects and Contact Us. Fixed 2026-12-24 by the de-duplication, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".
+
+- [x] **I-08 · Low · Invalid `href` on a button.**
+  Where: `site/pages/home/index.html` line 595.
+  The WhatsApp community button is a `<button>` with an `href`. The script
+  handles the click, so it works, but the attribute is invalid HTML.
+  Fix: make it an `<a>` with `target="_blank" rel="noopener"` and drop the
+  JS handler.
+  The button is now an `<a target="_blank" rel="noopener">` in the shared CTA banner. Fixed 2026-12-24 by the de-duplication, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".
+
+- [x] **I-09 · Low · Leftover attributes from an old form integration.**
+  Where: `site/pages/home/index.html` lines 654 to 692.
+  Thirteen `data-fs-field` and `data-fs-error` attributes and empty error
+  spans remain from an earlier Formspree script. Nothing reads them.
+  The shared form has no leftover attributes. Fixed 2026-12-24 by the de-duplication, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".
+
+- [x] **I-17 · Low · Dead option passed to the FAQ helper.**
+  Where: `site/pages/about/about.js` line 127; `site/pages/contact/contact.js` line 42.
+  `aria: true` is passed, but the helper in `site/assets/js/main.js` has no such option.
+  The about and contact scripts no longer call the FAQ helper; the shared script does, without the option. Fixed 2026-12-24 by the de-duplication, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".
