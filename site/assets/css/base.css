@@ -404,9 +404,11 @@ html { scroll-padding-top: var(--nav-height); }
 .yt-loader {
   position: fixed; top: 0; left: 0; width: 100%; height: 100%;
   background: var(--color-primary); display: flex; align-items: center; justify-content: center;
-  z-index: 9999; animation: ytFadeOutUp 0.5s ease 0.6s forwards;
+  z-index: 9999; transition: opacity 0.4s ease, visibility 0.4s ease;
+  /* Fallback: if the script never runs, the loader still goes away after 3 s */
+  animation: ytFadeOutUp 0.4s ease 3s forwards;
 }
-.yt-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.yt-loader.is-hidden { opacity: 0; visibility: hidden; pointer-events: none; animation: none; }
 .yt-loader__content { text-align: center; }
 .yt-loader__logo {
   width: 80px; height: 80px; margin: 0 auto 20px;
@@ -428,7 +430,7 @@ html { scroll-padding-top: var(--nav-height); }
   background: var(--accent); border-radius: 2px;
   animation: ytSlideRight 1.2s ease 0.4s forwards;
 }
-@keyframes ytFadeOutUp { to { opacity: 0; transform: translateY(-20px); } }
+@keyframes ytFadeOutUp { to { opacity: 0; visibility: hidden; pointer-events: none; } }
 @keyframes ytScaleIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @keyframes ytFadeIn { to { opacity: 1; } }
 @keyframes ytSlideRight { to { width: 100%; } }

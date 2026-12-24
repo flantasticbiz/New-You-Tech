@@ -16,6 +16,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Changed
 
+- `site/_headers` tells Netlify to cache images for a year and stylesheets
+  and scripts for an hour (refreshed in the background after that), so repeat
+  visits stop re-asking for every file. Pages are always revalidated.
+- The page loader hides as soon as the page has loaded instead of a fixed
+  600 ms to 1.5 s later, with a 2.5 s cap on slow connections.
+- `dev-server.py` sends `Cache-Control: no-store`, so an edited file shows on
+  the next reload instead of a cached copy.
 - One shared navigation bar, page loader, FAQ, call-to-action banner,
   application modal and footer for all five pages. Their markup is the same
   on every page, their styles live in `site/assets/css/base.css` (classes

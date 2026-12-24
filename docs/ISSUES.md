@@ -74,14 +74,6 @@ How to use this file:
 
 ### Consistency and maintainability
 
-- [ ] **I-14 · Medium · Artificial loading screens on every visit.**
-  Where: `site/assets/js/main.js`, `initChrome`, the loader block (since the
-  de-duplication there is one loader for all pages; it waits 600 ms after load).
-  Each page hides its content behind a loader for 600 ms after the page has
-  already finished loading.
-  Fix: remove the delay, or show the loader only until the fonts and hero
-  image are ready.
-
 - [ ] **I-16 · Low · Stat suffix is guessed from the number.**
   Where: `site/pages/home/home.js` line 106; `site/pages/services/services.js` line 134.
   The counter shows "%" when the target is exactly 80 and "+" otherwise.
@@ -109,16 +101,6 @@ How to use this file:
   pages use inline SVG and emoji.
   Fix: pick one approach. Inline SVG avoids the extra request.
 
-- [ ] **I-22 · High · No cache headers file for Netlify.**
-  Where: web root `site/` (there is `site/_redirects` but no `site/_headers` or `netlify.toml`).
-  Netlify's default is `max-age=0, must-revalidate`, so browsers re-ask for
-  every image, stylesheet and script on every visit. Found while measuring
-  C-01.
-  Fix: add a `site/_headers` file with `Cache-Control: public, max-age=31536000,
-  immutable` for `/images/*`, `/css/*` and `/js/*`, and a short max-age for
-  HTML. Pair it with versioned file names or a query string on CSS and JS so
-  updates are picked up.
-
 ## Concerns raised in discussion
 
 Added as they come up, numbered C-01 onwards, same format as above.
@@ -143,10 +125,9 @@ Added as they come up, numbered C-01 onwards, same format as above.
      must-revalidate`, and the repo has no `site/_headers` file. Even a warm visit
      makes 30 or more round trips just to hear "not modified". Netlify has no
      edge location in Africa, so each round trip is slow from Nigeria. Fix:
-     see I-22.
-  3. The artificial loader delays (I-14) add 0.6 to 1.5 s to every visit, warm
-     or cold. They do not explain the first-visit slowness, but they are the
-     easiest win.
+     see I-22 (done: `site/_headers`, effective on the next deploy).
+  3. The artificial loader delays (I-14) added 0.6 to 1.5 s to every visit, warm
+     or cold. Done: the loader now hides as soon as the page has loaded.
   4. The live build also has a broken image path (backslash-escaped spaces in
      a screenshot file name) that 404s on every load. Already fixed in the
      repo.
@@ -287,3 +268,23 @@ Move items here when they are done, with the commit hash.
   a button silently breaks it.
   Fix: use a trigger class, as the other pages do.
   Every Apply trigger now carries a `data-apply` attribute (optionally with a programme name) that the shared script listens for. Fixed 2026-12-24 on branch fix/site-issues, commit "Share one nav, footer, loader, FAQ, CTA and application modal across the five pages".
+
+- [x] **I-22 · High · No cache headers file for Netlify.**
+  Where: web root `site/` (there is `site/_redirects` but no `site/_headers` or `netlify.toml`).
+  Netlify's default is `max-age=0, must-revalidate`, so browsers re-ask for
+  every image, stylesheet and script on every visit. Found while measuring
+  C-01.
+  Fix: add a `site/_headers` file with `Cache-Control: public, max-age=31536000,
+  immutable` for `/images/*`, `/css/*` and `/js/*`, and a short max-age for
+  HTML. Pair it with versioned file names or a query string on CSS and JS so
+  updates are picked up.
+  Added `site/_headers`: images cached for a year (rename a picture when it changes), stylesheets and scripts cached for an hour and refreshed in the background for a week after that (`stale-while-revalidate`), pages always revalidated. No file renaming or query strings needed. Takes effect on the next Netlify deploy. Fixed 2026-12-24 on branch fix/site-issues, commit "Cache static files on Netlify and drop the loader delay".
+
+- [x] **I-14 · Medium · Artificial loading screens on every visit.**
+  Where: `site/assets/js/main.js`, `initChrome`, the loader block (since the
+  de-duplication there is one loader for all pages; it waits 600 ms after load).
+  Each page hides its content behind a loader for 600 ms after the page has
+  already finished loading.
+  Fix: remove the delay, or show the loader only until the fonts and hero
+  image are ready.
+  The loader now hides the moment the page has loaded, with a 2.5 s cap on slow connections and a 3 s CSS fallback if the script does not run. Fixed 2026-12-24 on branch fix/site-issues, commit "Cache static files on Netlify and drop the loader delay".

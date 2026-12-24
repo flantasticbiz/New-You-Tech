@@ -259,14 +259,14 @@
   }
 
   function initChrome() {
-    /* Loader: fades out shortly after the page has loaded */
+    /* Loader: shown only until the page has loaded (fonts, images and
+       scripts), and never for more than 2.5 s on a slow connection */
     var loader = document.querySelector('.yt-loader');
     if (loader) {
-      var hideLoader = function () {
-        setTimeout(function () { loader.classList.add('is-hidden'); }, 600);
-      };
+      var hideLoader = function () { loader.classList.add('is-hidden'); };
       if (document.readyState === 'complete') hideLoader();
       else window.addEventListener('load', hideLoader);
+      setTimeout(hideLoader, 2500);
     }
 
     /* Navigation: mobile menu and glass effect on scroll */

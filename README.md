@@ -129,6 +129,7 @@ opened as files.
 │   │       ├── programmes/ Course and programme cover photos
 │   │       └── stock/      Stock photos used in the hero slider and path cards
 │   ├── _redirects          HTTPS, apex domain, page rewrites, old .html URLs
+│   ├── _headers            Cache rules for Netlify (images a year, CSS/JS an hour)
 │   ├── robots.txt          Crawler rules and sitemap link
 │   └── sitemap.xml         List of all pages for search engines
 ├── docs/

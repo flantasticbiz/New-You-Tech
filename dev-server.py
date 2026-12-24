@@ -24,6 +24,12 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             return os.path.join(ROOT, 'pages', PAGES[clean], 'index.html')
         return super().translate_path(path)
 
+    def end_headers(self):
+        # Never cache locally, so an edited stylesheet or script shows on the next reload.
+        # (On Netlify, site/_headers sets the real cache rules.)
+        self.send_header('Cache-Control', 'no-store')
+        super().end_headers()
+
     def log_message(self, fmt, *args):
         sys.stdout.write("%s %s\n" % (self.command, self.path))
 
